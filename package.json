@@ -3,7 +3,14 @@
   "version": "1.0.0",
   "description": "E2E-тести для dojo.lms.lite на Playwright + TypeScript.",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Anna-Ruban-ua/dojo.lms.lite.e2e.git"
