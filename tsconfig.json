@@ -12,10 +12,8 @@
     "resolveJsonModule": true,
     "verbatimModuleSyntax": true,
     "allowJs": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {}
   },
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules"]
 }
