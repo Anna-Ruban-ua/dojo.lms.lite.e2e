@@ -24,8 +24,10 @@
   "homepage": "https://github.com/Anna-Ruban-ua/dojo.lms.lite.e2e#readme",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@faker-js/faker": "^10.6.0",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "envalid": "^9.0.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-playwright": "^2.12.2",

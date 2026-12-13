@@ -1,0 +1,83 @@
+import { faker } from '@faker-js/faker';
+
+export type Course = {
+  title: string;
+  description: string;
+  category: string;
+  published: boolean;
+};
+
+export type Chapter = {
+  title: string;
+  notes: string;
+  video_url: string;
+  homework: string;
+  published: boolean;
+};
+
+export type Exercise = {
+  title: string;
+  kind: 'QUIZ' | 'CODE';
+  prompt: string;
+  options: string[];
+  answer: number;
+  starter: string;
+  tests: { input: unknown[]; expected: unknown }[];
+};
+
+const suffix = () => `${Date.now()}${faker.string.alphanumeric(4)}`;
+
+export const buildCourse = (overrides?: Partial<Course>): Course => {
+  return {
+    title: faker.book.title() + `-${suffix()}`,
+    description: faker.lorem.paragraph(),
+    category: faker.book.genre(),
+    published: true,
+    ...overrides,
+  };
+};
+
+export const buildChapter = (overrides?: Partial<Chapter>): Chapter => {
+  return {
+    title: faker.book.title() + `-${suffix()}`,
+    notes: faker.lorem.sentence(),
+    video_url: faker.internet.url(),
+    homework: faker.lorem.sentence(),
+    published: true,
+    ...overrides,
+  };
+};
+
+export const buildQuiz = (
+  overrides?: Partial<Omit<Exercise, 'kind'>>,
+): Exercise => {
+  const options = faker.helpers.uniqueArray(() => faker.word.noun(), 4);
+  return {
+    title: faker.lorem.words(3) + `-${suffix()}`,
+    kind: 'QUIZ',
+    prompt: faker.lorem.sentence(),
+    options,
+    answer: faker.number.int({ max: options.length - 1 }),
+    starter: '',
+    tests: [],
+    ...overrides,
+  };
+};
+
+export const buildCodeExercise = (
+  overrides?: Partial<Omit<Exercise, 'kind'>>,
+): Exercise => {
+  return {
+    title: faker.lorem.words(3) + `-${suffix()}`,
+    kind: 'CODE',
+    prompt: 'Implement solve(a, b) that returns the sum of a and b.',
+    options: [],
+    answer: 0,
+    starter: 'function solve(a, b) {\n  // your code\n}',
+    tests: [
+      { input: [1, 2], expected: 3 },
+      { input: [-1, 1], expected: 0 },
+    ],
+    ...overrides,
+  };
+};
