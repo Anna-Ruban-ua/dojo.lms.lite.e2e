@@ -8,4 +8,5 @@ export class SignUpPageLocators extends BaseLocator {
   readonly submitButton: Locator = this.page.getByRole('button', {
     name: 'Зареєструватися',
   });
+  readonly errorMessage: Locator = this.page.locator('form').getByRole('alert');
 }
