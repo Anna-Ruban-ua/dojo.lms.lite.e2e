@@ -1,2 +1,2 @@
-export * from './users.js';
-export * from './courses.js';
+export * from './users';
+export * from './courses';
