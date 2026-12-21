@@ -1,7 +1,7 @@
 import { faker } from '@faker-js/faker';
-import { env } from '../../app/config/env.js';
+import { env } from '../../app/config/env';
 
-type UserData = {
+export type UserData = {
   name: string;
   email: string;
   password: string;
