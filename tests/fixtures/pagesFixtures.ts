@@ -3,6 +3,7 @@ import {
   SignUpPage,
   SignInPage,
   CatalogPage,
+  CoursePage,
   DashboardPage,
   AdminCoursesPage,
   AdminCoursePage,
@@ -12,6 +13,7 @@ type PagesFixtures = {
   signUpPage: SignUpPage;
   signInPage: SignInPage;
   catalogPage: CatalogPage;
+  coursePage: CoursePage;
   dashboardPage: DashboardPage;
   adminCoursesPage: AdminCoursesPage;
   adminCoursePage: AdminCoursePage;
@@ -28,6 +30,10 @@ export const test = base.extend<PagesFixtures>({
 
   catalogPage: async ({ page }, use) => {
     await use(new CatalogPage(page));
+  },
+
+  coursePage: async ({ page }, use) => {
+    await use(new CoursePage(page));
   },
 
   dashboardPage: async ({ page }, use) => {
