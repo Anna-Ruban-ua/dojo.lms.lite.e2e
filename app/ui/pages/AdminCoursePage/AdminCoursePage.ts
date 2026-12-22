@@ -1,5 +1,6 @@
 import { type Course } from '@data';
 import { CourseFormComponent } from '../../components';
+import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
 import { AdminCoursePageLocators } from './AdminCoursePageLocators';
 
@@ -9,6 +10,7 @@ export class AdminCoursePage extends BasePage {
     this.page,
   );
   readonly settingsForm = new CourseFormComponent(this.locators.settingsForm);
+  readonly confirmDialog = new ConfirmDialog(this.page);
 
   async openCourse(courseId: string) {
     await this.page.goto(`${this.url}/${courseId}`);
@@ -19,7 +21,15 @@ export class AdminCoursePage extends BasePage {
     await this.settingsForm.submit();
   }
 
-  async deleteCourse() {
+  async deleteCourse(): Promise<string> {
+    const dialogMessage = this.confirmDialog.acceptNext();
     await this.locators.deleteButton.click();
+    return dialogMessage;
+  }
+
+  async cancelDeleteCourse(): Promise<string> {
+    const dialogMessage = this.confirmDialog.dismissNext();
+    await this.locators.deleteButton.click();
+    return dialogMessage;
   }
 }
