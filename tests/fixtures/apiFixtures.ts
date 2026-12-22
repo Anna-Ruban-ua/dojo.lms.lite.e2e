@@ -1,6 +1,12 @@
 import { test as base } from '@playwright/test';
 import { AuthController, CourseController, UserController } from '@api';
-import { adminUser, createUniqueUser, type UserData } from '@data';
+import {
+  adminUser,
+  buildCourse,
+  createUniqueUser,
+  type Course,
+  type UserData,
+} from '@data';
 import { env } from '../../app/config/env';
 
 type ApiFixtures = {
@@ -11,7 +17,12 @@ type ApiFixtures = {
   };
 };
 
-type TestFixtures = { usersToDelete: string[]; student: UserData };
+type TestFixtures = {
+  usersToDelete: string[];
+  student: UserData;
+  courseOptions: Partial<Course>;
+  publishedCourse: Course & { id: string };
+};
 
 export const test = base.extend<TestFixtures, ApiFixtures>({
   adminApi: [
@@ -51,5 +62,15 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     const ids: string[] = [];
     await use(ids);
     for (const id of ids) await adminApi.users.deleteUser(id);
+  },
+
+  courseOptions: [{}, { option: true }],
+
+  publishedCourse: async ({ adminApi, courseOptions }, use) => {
+    const course = buildCourse(courseOptions);
+    const { id } = await adminApi.courses.createCourse(course);
+
+    await use({ ...course, id });
+    await adminApi.courses.deleteCourse(id);
   },
 });
