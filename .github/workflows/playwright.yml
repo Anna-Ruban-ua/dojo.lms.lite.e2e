@@ -9,6 +9,11 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    # Chromium and its system libraries are preinstalled in the image;
+    # keep the tag in sync with @playwright/test in package-lock.json
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
     defaults:
       run:
         working-directory: e2e
@@ -37,8 +42,6 @@ jobs:
         run: npm run lint
       - name: Typecheck
         run: npm run typecheck
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
       - name: Run Playwright tests
         run: npx playwright test
         env:
