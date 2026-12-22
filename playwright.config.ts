@@ -6,7 +6,9 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // LMS hashes at most 2 passwords at once and answers 429 to the rest,
+  // so more workers make sign-up/sign-in tests flaky
+  workers: process.env.CI ? 1 : 2,
 
   reporter: [
     ['list', { printSteps: true }],
