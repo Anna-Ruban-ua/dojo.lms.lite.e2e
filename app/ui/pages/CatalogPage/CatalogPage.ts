@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { CourseCardComponent } from '../../components';
 import { BasePage } from '../BasePage';
 import { CatalogPageLocators } from './CatalogPageLocators';
@@ -22,5 +23,25 @@ export class CatalogPage extends BasePage {
 
   courseCardByTitle(title: string): CourseCardComponent {
     return new CourseCardComponent(this.locators.courseCardByTitle(title));
+  }
+
+  async expectOnlyCourse(title: string): Promise<void> {
+    await expect(
+      this.locators.courseCards,
+      `catalog should show only "${title}"`,
+    ).toHaveCount(1);
+    await expect(this.courseCardByTitle(title).locators.title).toHaveText(
+      title,
+    );
+  }
+
+  async expectNoCourses(): Promise<void> {
+    await expect(
+      this.locators.courseCards,
+      'catalog should be empty',
+    ).toHaveCount(0);
+    await expect(this.locators.emptyMessage).toHaveText(
+      'Курсів не знайдено. Спробуйте інший запит.',
+    );
   }
 }
