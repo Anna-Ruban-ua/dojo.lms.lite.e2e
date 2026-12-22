@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { type APIRequestContext, test as base } from '@playwright/test';
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { AuthController } from '@api';
 import { type UserData } from '@data';
@@ -6,11 +6,12 @@ import { env } from '../../app/config/env';
 
 type UserToLogin = Pick<UserData, 'email' | 'password'>;
 
-type AuthOptions = {
+type AuthFixtures = {
   userToLogin: UserToLogin | null;
+  userRequest: APIRequestContext;
 };
 
-export const test = base.extend<AuthOptions>({
+export const test = base.extend<AuthFixtures>({
   userToLogin: [null, { option: true }],
 
   storageState: async ({ userToLogin, playwright }, use) => {
@@ -39,5 +40,16 @@ export const test = base.extend<AuthOptions>({
     await context.dispose();
 
     await use(path);
+  },
+
+  userRequest: async ({ playwright, storageState }, use) => {
+    const context = await playwright.request.newContext({
+      baseURL: env.BASE_URL,
+      extraHTTPHeaders: { Origin: env.BASE_URL },
+      storageState,
+    });
+
+    await use(context);
+    await context.dispose();
   },
 });
