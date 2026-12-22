@@ -9,8 +9,6 @@ jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
-    # Chromium and its system libraries are preinstalled in the image;
-    # keep the tag in sync with @playwright/test in package-lock.json
     container:
       image: mcr.microsoft.com/playwright:v1.66.0-noble
       options: --user 1001
