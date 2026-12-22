@@ -1,24 +1,56 @@
 name: Playwright Tests
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    defaults:
+      run:
+        working-directory: e2e
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout e2e tests
+        uses: actions/checkout@v4
+        with:
+          path: e2e
+      - name: Checkout LMS fork
+        uses: actions/checkout@v4
+        with:
+          repository: Anna-Ruban-ua/dojo.lms.lite
+          path: dojo.lms.lite
       - uses: actions/setup-node@v4
         with:
-          node-version: lts/*
-      - name: Install dependencies
+          node-version: 22
+      - name: Install LMS dependencies
+        working-directory: dojo.lms.lite
         run: npm ci
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps
+      - name: Build LMS
+        working-directory: dojo.lms.lite
+        run: npm run build
+      - name: Install e2e dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
       - name: Run Playwright tests
         run: npx playwright test
+        env:
+          BASE_URL: ${{ vars.BASE_URL }}
+          ADMIN_EMAIL: ${{ vars.ADMIN_EMAIL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          STUDENT_EMAIL: ${{ vars.STUDENT_EMAIL }}
+          STUDENT_PASSWORD: ${{ secrets.STUDENT_PASSWORD }}
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: playwright-report
-          path: playwright-report/
+          path: e2e/playwright-report/
           retention-days: 30
