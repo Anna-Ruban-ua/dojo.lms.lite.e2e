@@ -19,6 +19,7 @@ type ApiFixtures = {
 
 type TestFixtures = {
   usersToDelete: string[];
+  coursesToDelete: string[];
   student: UserData;
   courseOptions: Partial<Course>;
   publishedCourse: Course & { id: string };
@@ -72,5 +73,11 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
 
     await use({ ...course, id });
     await adminApi.courses.deleteCourse(id);
+  },
+
+  coursesToDelete: async ({ adminApi }, use) => {
+    const ids: string[] = [];
+    await use(ids);
+    for (const id of ids) await adminApi.courses.deleteCourseIfExists(id);
   },
 });

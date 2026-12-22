@@ -29,4 +29,10 @@ export class CourseController {
 
     expect(response.status(), 'course was not deleted').toBe(200);
   }
+
+  async deleteCourseIfExists(courseId: string) {
+    const response = await this.request.delete(`/api/courses/${courseId}`);
+
+    expect([200, 404], 'course cleanup failed').toContain(response.status());
+  }
 }
