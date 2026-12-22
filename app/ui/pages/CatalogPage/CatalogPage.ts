@@ -1,4 +1,4 @@
-import { type Locator } from '@playwright/test';
+import { CourseCardComponent } from '../../components';
 import { BasePage } from '../BasePage';
 import { CatalogPageLocators } from './CatalogPageLocators';
 
@@ -20,7 +20,7 @@ export class CatalogPage extends BasePage {
     await this.locators.resetLink.click();
   }
 
-  courseCardByTitle(title: string): Locator {
-    return this.locators.courseCardByTitle(title);
+  courseCardByTitle(title: string): CourseCardComponent {
+    return new CourseCardComponent(this.locators.courseCardByTitle(title));
   }
 }
