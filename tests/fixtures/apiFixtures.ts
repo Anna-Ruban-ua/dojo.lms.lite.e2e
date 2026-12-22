@@ -1,10 +1,14 @@
 import { test as base } from '@playwright/test';
-import { AuthController, UserController } from '@api';
+import { AuthController, CourseController, UserController } from '@api';
 import { adminUser, createUniqueUser, type UserData } from '@data';
 import { env } from '../../app/config/env';
 
 type ApiFixtures = {
-  adminApi: { auth: AuthController; users: UserController };
+  adminApi: {
+    auth: AuthController;
+    users: UserController;
+    courses: CourseController;
+  };
 };
 
 type TestFixtures = { usersToDelete: string[]; student: UserData };
@@ -19,7 +23,11 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
       const auth = new AuthController(context);
       await auth.signIn(adminUser);
 
-      await use({ auth, users: new UserController(context) });
+      await use({
+        auth,
+        users: new UserController(context),
+        courses: new CourseController(context),
+      });
       await context.dispose();
     },
     { scope: 'worker' },
