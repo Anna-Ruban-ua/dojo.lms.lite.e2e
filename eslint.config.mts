@@ -50,7 +50,10 @@ export default [
     files: ['tests/**/*.spec.ts', 'specs/**/*.spec.ts'],
     rules: {
       ...playwright.configs['flat/recommended'].rules,
-      'playwright/expect-expect': 'warn',
+      'playwright/expect-expect': [
+        'warn',
+        { assertFunctionPatterns: ['^expect[A-Z]'] },
+      ],
       'playwright/no-conditional-in-test': 'warn',
       'playwright/no-focused-test': 'error',
       'playwright/no-skipped-test': 'warn',

@@ -1,13 +1,29 @@
 import { test as base } from '@playwright/test';
-import { AuthController, UserController } from '@api';
-import { adminUser, createUniqueUser, type UserData } from '@data';
+import { AuthController, CourseController, UserController } from '@api';
+import {
+  adminUser,
+  buildCourse,
+  createUniqueUser,
+  type Course,
+  type UserData,
+} from '@data';
 import { env } from '../../app/config/env';
 
 type ApiFixtures = {
-  adminApi: { auth: AuthController; users: UserController };
+  adminApi: {
+    auth: AuthController;
+    users: UserController;
+    courses: CourseController;
+  };
 };
 
-type TestFixtures = { usersToDelete: string[]; student: UserData };
+type TestFixtures = {
+  usersToDelete: string[];
+  coursesToDelete: string[];
+  student: UserData;
+  courseOptions: Partial<Course>;
+  publishedCourse: Course & { id: string };
+};
 
 export const test = base.extend<TestFixtures, ApiFixtures>({
   adminApi: [
@@ -19,7 +35,11 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
       const auth = new AuthController(context);
       await auth.signIn(adminUser);
 
-      await use({ auth, users: new UserController(context) });
+      await use({
+        auth,
+        users: new UserController(context),
+        courses: new CourseController(context),
+      });
       await context.dispose();
     },
     { scope: 'worker' },
@@ -43,5 +63,21 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     const ids: string[] = [];
     await use(ids);
     for (const id of ids) await adminApi.users.deleteUser(id);
+  },
+
+  courseOptions: [{}, { option: true }],
+
+  publishedCourse: async ({ adminApi, courseOptions }, use) => {
+    const course = buildCourse(courseOptions);
+    const { id } = await adminApi.courses.createCourse(course);
+
+    await use({ ...course, id });
+    await adminApi.courses.deleteCourse(id);
+  },
+
+  coursesToDelete: async ({ adminApi }, use) => {
+    const ids: string[] = [];
+    await use(ids);
+    for (const id of ids) await adminApi.courses.deleteCourseIfExists(id);
   },
 });
