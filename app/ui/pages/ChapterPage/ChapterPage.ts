@@ -1,6 +1,7 @@
 import { expect, type Response } from '@playwright/test';
 import {
   CodeExerciseComponent,
+  HomeworkComponent,
   LessonTabsComponent,
   QuizComponent,
 } from '../../components';
@@ -11,6 +12,7 @@ export class ChapterPage extends BasePage {
   readonly url = '/learn';
   readonly locators: ChapterPageLocators = new ChapterPageLocators(this.page);
   readonly lessonTabs = new LessonTabsComponent(this.locators.lessonTabs);
+  readonly homework = new HomeworkComponent(this.locators.homeworkPanel);
 
   async openChapter(
     courseId: string,

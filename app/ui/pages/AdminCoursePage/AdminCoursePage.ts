@@ -1,5 +1,6 @@
+import { type HomeworkReview } from '@api';
 import { type Course } from '@data';
-import { CourseFormComponent } from '../../components';
+import { CourseFormComponent, HomeworkReviewComponent } from '../../components';
 import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
 import { AdminCoursePageLocators } from './AdminCoursePageLocators';
@@ -50,5 +51,15 @@ export class AdminCoursePage extends BasePage {
     const dialogMessage = this.confirmDialog.acceptNext();
     await this.locators.revokeButton(email).click();
     return dialogMessage;
+  }
+
+  homeworkReview(email: string): HomeworkReviewComponent {
+    return new HomeworkReviewComponent(this.locators.submissionByEmail(email));
+  }
+
+  async reviewHomework(email: string, review: HomeworkReview) {
+    const homeworkReview = this.homeworkReview(email);
+    await homeworkReview.open();
+    await homeworkReview.review(review);
   }
 }
