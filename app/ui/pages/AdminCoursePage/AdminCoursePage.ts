@@ -1,8 +1,10 @@
-import { type Course, type HomeworkReview } from '@data';
+import { type Course, type FileData, type HomeworkReview } from '@data';
 import { CourseFormComponent, HomeworkReviewComponent } from '../../components';
 import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
 import { AdminCoursePageLocators } from './AdminCoursePageLocators';
+
+export { AttachmentMessage } from './AdminCoursePageLocators';
 
 export class AdminCoursePage extends BasePage {
   readonly url = '/admin/courses';
@@ -66,5 +68,10 @@ export class AdminCoursePage extends BasePage {
     const homeworkReview = this.homeworkReview(email, chapterTitle);
     await homeworkReview.open();
     await homeworkReview.review(review);
+  }
+
+  async uploadFile(file: FileData) {
+    await this.locators.fileInput.setInputFiles(file);
+    await this.locators.uploadButton.click();
   }
 }

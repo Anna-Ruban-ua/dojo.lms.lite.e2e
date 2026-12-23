@@ -1,6 +1,11 @@
 import { type Locator } from '@playwright/test';
 import { BaseLocator } from '../BaseLocator';
 
+export const AttachmentMessage = {
+  invalidType: 'Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP',
+  invalidSize: 'Файл має бути від 1 байта до 5 MB',
+} as const;
+
 export class AdminCoursePageLocators extends BaseLocator {
   readonly courseHeader: Locator = this.page.getByRole('heading', { level: 1 });
   readonly settingsForm: Locator = this.page.locator('form').filter({
@@ -52,4 +57,24 @@ export class AdminCoursePageLocators extends BaseLocator {
         has: this.page.getByText(email.toLowerCase(), { exact: true }),
       })
       .filter({ hasText: chapterTitle });
+  readonly materialsPanel: Locator = this.page.locator('section.panel').filter({
+    has: this.page.getByRole('heading', {
+      name: 'Матеріали курсу',
+      exact: true,
+    }),
+  });
+  readonly uploadForm: Locator = this.page.locator('form').filter({
+    has: this.page.getByRole('button', { name: 'Додати файл' }),
+  });
+  readonly fileInput: Locator = this.uploadForm.getByLabel('Файл до 5 MB');
+  readonly uploadButton: Locator = this.uploadForm.getByRole('button', {
+    name: 'Додати файл',
+  });
+  readonly uploadError: Locator = this.uploadForm.getByRole('alert');
+  readonly attachmentLinks: Locator = this.materialsPanel
+    .getByRole('listitem')
+    .getByRole('link');
+
+  readonly attachmentLink = (name: string): Locator =>
+    this.materialsPanel.getByRole('link', { name, exact: true });
 }
