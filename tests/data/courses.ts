@@ -25,6 +25,20 @@ export type Exercise = {
   tests: { input: unknown[]; expected: unknown }[];
 };
 
+export type HomeworkStatus = 'PENDING' | 'REVISION' | 'ACCEPTED';
+
+export type HomeworkSubmission = {
+  id: string;
+  content: string;
+  status: HomeworkStatus;
+  feedback: string;
+};
+
+export type HomeworkReview = {
+  status: Exclude<HomeworkStatus, 'PENDING'>;
+  feedback: string;
+};
+
 export type Quiz = Exercise & { kind: 'QUIZ' };
 export type CodeExercise = Exercise & { kind: 'CODE' };
 

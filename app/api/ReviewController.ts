@@ -1,9 +1,5 @@
 import { type APIRequestContext, expect } from '@playwright/test';
-
-export type HomeworkReview = {
-  status: 'ACCEPTED' | 'REVISION';
-  feedback: string;
-};
+import { type HomeworkReview } from '@data';
 
 export class ReviewController {
   constructor(private readonly request: APIRequestContext) {}

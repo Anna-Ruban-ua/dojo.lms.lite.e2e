@@ -1,13 +1,5 @@
 import { type APIRequestContext, expect } from '@playwright/test';
-
-export type HomeworkStatus = 'PENDING' | 'REVISION' | 'ACCEPTED';
-
-export type HomeworkSubmission = {
-  id: string;
-  content: string;
-  status: HomeworkStatus;
-  feedback: string;
-};
+import { type HomeworkSubmission } from '@data';
 
 type ChapterResponse = { submission: HomeworkSubmission | null };
 

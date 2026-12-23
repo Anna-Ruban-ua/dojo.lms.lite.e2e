@@ -1,4 +1,4 @@
-import { type HomeworkReview } from '@api';
+import { type HomeworkReview } from '@data';
 import { BaseComponent } from '../BaseComponent';
 import { HomeworkReviewComponentLocators } from './HomeworkReviewComponentLocators';
 

@@ -1,5 +1,4 @@
-import { type HomeworkReview } from '@api';
-import { type Course } from '@data';
+import { type Course, type HomeworkReview } from '@data';
 import { CourseFormComponent, HomeworkReviewComponent } from '../../components';
 import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
