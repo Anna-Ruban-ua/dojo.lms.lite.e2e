@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env } from './app/config/env';
+import { env } from '@config';
 
 const seedRun = Boolean(process.env.SEED);
 

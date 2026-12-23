@@ -7,7 +7,7 @@ import {
   type Course,
   type UserData,
 } from '@data';
-import { env } from '../../app/config/env';
+import { env } from '@config';
 
 type ApiFixtures = {
   adminApi: {

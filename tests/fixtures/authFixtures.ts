@@ -2,7 +2,7 @@ import { type APIRequestContext, test as base } from '@playwright/test';
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { AuthController } from '@api';
 import { type UserData } from '@data';
-import { env } from '../../app/config/env';
+import { env } from '@config';
 
 type UserToLogin = Pick<UserData, 'email' | 'password'>;
 

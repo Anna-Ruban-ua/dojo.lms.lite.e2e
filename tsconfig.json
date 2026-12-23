@@ -18,7 +18,8 @@
       "@api": ["./app/api/index.ts"],
       "@fixtures": ["./tests/fixtures/index.ts"],
       "@data": ["./tests/data/index.ts"],
-      "@utils": ["./app/utils/index.ts"]
+      "@utils": ["./app/utils/index.ts"],
+      "@config": ["./app/config/env.ts"]
     }
   },
   "exclude": ["node_modules"]
