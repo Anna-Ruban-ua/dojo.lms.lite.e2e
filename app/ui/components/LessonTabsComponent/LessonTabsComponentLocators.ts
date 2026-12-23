@@ -1,7 +1,14 @@
 import { type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
 
-export type LessonTab = 'Конспект' | 'Відео' | 'ДЗ' | 'Вправи';
+export const LessonTab = {
+  notes: 'Конспект',
+  video: 'Відео',
+  homework: 'ДЗ',
+  exercises: 'Вправи',
+} as const;
+
+export type LessonTab = (typeof LessonTab)[keyof typeof LessonTab];
 
 export class LessonTabsComponentLocators extends BaseComponent {
   readonly tabs: Locator = this.root.getByRole('tab');

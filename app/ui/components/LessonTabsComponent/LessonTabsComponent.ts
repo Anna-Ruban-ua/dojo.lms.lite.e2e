@@ -4,6 +4,8 @@ import {
   LessonTabsComponentLocators,
 } from './LessonTabsComponentLocators';
 
+export { LessonTab } from './LessonTabsComponentLocators';
+
 export class LessonTabsComponent extends BaseComponent {
   readonly locators = new LessonTabsComponentLocators(this.root);
 

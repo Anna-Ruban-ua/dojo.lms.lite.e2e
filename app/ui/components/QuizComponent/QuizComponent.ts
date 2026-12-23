@@ -1,6 +1,8 @@
 import { BaseComponent } from '../BaseComponent';
 import { QuizComponentLocators } from './QuizComponentLocators';
 
+export { QuizMessage } from './QuizComponentLocators';
+
 export class QuizComponent extends BaseComponent {
   readonly locators = new QuizComponentLocators(this.root);
 
