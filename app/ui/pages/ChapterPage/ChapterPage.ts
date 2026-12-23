@@ -1,4 +1,4 @@
-import { type Response } from '@playwright/test';
+import { expect, type Response } from '@playwright/test';
 import { BasePage } from '../BasePage';
 import { ChapterPageLocators } from './ChapterPageLocators';
 
@@ -23,5 +23,10 @@ export class ChapterPage extends BasePage {
 
   async markAsRead() {
     await this.locators.markAsReadButton.click();
+  }
+
+  async expectChapter(title: string): Promise<void> {
+    await expect(this.locators.chapterHeader).toHaveText(title);
+    await expect(this.locators.currentChapterLink).toContainText(title);
   }
 }
