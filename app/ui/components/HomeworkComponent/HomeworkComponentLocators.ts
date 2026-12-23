@@ -26,7 +26,6 @@ export class HomeworkComponentLocators extends BaseComponent {
     name: 'Надіслати повторно',
   });
   readonly savedMessage: Locator = this.root.getByRole('status');
-  readonly errorMessage: Locator = this.root.getByRole('alert');
   readonly acceptedMessage: Locator = this.root.getByText(
     HomeworkMessage.accepted,
   );

@@ -6,10 +6,10 @@ type ChapterResponse = { submission: HomeworkSubmission | null };
 export class LearningController {
   constructor(private readonly request: APIRequestContext) {}
 
-  async markChapterRead(courseId: string, chapterId: string, done = true) {
+  async markChapterRead(courseId: string, chapterId: string) {
     const response = await this.request.post(
       `/api/courses/${courseId}/chapters/${chapterId}/progress`,
-      { data: { done } },
+      { data: { done: true } },
     );
 
     expect(response.status(), 'chapter progress should be saved').toBe(200);

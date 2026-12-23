@@ -16,10 +16,6 @@ type CourseProgress = { completed: number; total: number };
 export class DashboardCourseCardComponent extends BaseComponent {
   readonly locators = new DashboardCourseCardComponentLocators(this.root);
 
-  async continueLearning() {
-    await this.locators.continueLink.click();
-  }
-
   async expectProgress({ completed, total }: CourseProgress): Promise<void> {
     const percent = Math.round((completed / total) * 100);
     const status =

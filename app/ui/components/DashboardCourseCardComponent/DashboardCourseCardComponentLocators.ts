@@ -15,7 +15,4 @@ export class DashboardCourseCardComponentLocators extends BaseComponent {
     this.root.getByText(/^Завершено розділів:/);
   readonly progressBar: Locator = this.root.getByRole('progressbar');
   readonly percent: Locator = this.root.getByText(/^\d+%$/);
-  readonly continueLink: Locator = this.root.getByRole('link', {
-    name: 'Продовжити →',
-  });
 }
