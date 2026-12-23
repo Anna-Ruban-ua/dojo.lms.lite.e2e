@@ -9,4 +9,12 @@ export class CoursePage extends BasePage {
   async openCourse(courseId: string): Promise<Response | null> {
     return this.page.goto(`${this.url}/${courseId}`);
   }
+
+  async enroll() {
+    await this.locators.enrollButton.click();
+  }
+
+  async goToLearning() {
+    await this.locators.goToLearningLink.click();
+  }
 }
