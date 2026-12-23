@@ -38,3 +38,33 @@ test('seed: guest with published course', async ({
   console.log(`SEED_READY courseId=${publishedCourse.id}`);
   await page.pause();
 });
+
+test.describe('admin with chapters', () => {
+  test.use({ userToLogin: adminUser });
+
+  test('seed: admin with course chapters', async ({
+    page,
+    adminCoursePage,
+    publishedCourse,
+    courseChapters,
+  }) => {
+    await adminCoursePage.openCourse(publishedCourse.id);
+    console.log(
+      `SEED_READY courseId=${publishedCourse.id} chapterIds=${courseChapters.map((c) => c.id).join(',')}`,
+    );
+    await page.pause();
+  });
+});
+
+test('seed: enrolled student with course chapters', async ({
+  studentPage,
+  enrolledStudent,
+  publishedCourse,
+  courseChapters,
+}) => {
+  await studentPage.goto(`/courses/${publishedCourse.id}`);
+  console.log(
+    `SEED_READY courseId=${publishedCourse.id} student=${enrolledStudent.email} chapterIds=${courseChapters.map((c) => c.id).join(',')}`,
+  );
+  await studentPage.pause();
+});

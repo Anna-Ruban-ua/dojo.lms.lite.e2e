@@ -7,8 +7,10 @@ import {
 } from '@api';
 import {
   adminUser,
+  buildChapter,
   buildCourse,
   createUniqueUser,
+  type Chapter,
   type Course,
   type UserData,
 } from '@data';
@@ -29,6 +31,8 @@ type TestFixtures = {
   student: UserData;
   courseOptions: Partial<Course>;
   publishedCourse: Course & { id: string };
+  chapterOptions: Partial<Chapter>[];
+  courseChapters: (Chapter & { id: string })[];
   enrolledStudent: UserData;
 };
 
@@ -86,6 +90,25 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
   enrolledStudent: async ({ adminApi, student, publishedCourse }, use) => {
     await adminApi.courses.addStudent(publishedCourse.id, student.email);
     await use(student);
+  },
+
+  chapterOptions: [[{}, {}, {}], { option: true }],
+
+  courseChapters: async (
+    { adminApi, publishedCourse, chapterOptions },
+    use,
+  ) => {
+    const chapters: (Chapter & { id: string })[] = [];
+    for (const options of chapterOptions) {
+      const chapter = buildChapter(options);
+      const { id } = await adminApi.chapters.createChapter(
+        publishedCourse.id,
+        chapter,
+      );
+      chapters.push({ ...chapter, id });
+    }
+
+    await use(chapters);
   },
 
   coursesToDelete: async ({ adminApi }, use) => {
