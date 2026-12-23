@@ -64,4 +64,10 @@ export default [
       'playwright/no-networkidle': 'error',
     },
   },
+  {
+    files: ['**/*.mjs'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ];

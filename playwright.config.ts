@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env } from './app/config/env';
+import { env } from '@config';
+
+const seedRun = process.env.SEED === '1';
 
 export default defineConfig({
   testDir: './tests',
@@ -8,11 +10,13 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : 2,
 
-  reporter: [
-    ['list', { printSteps: true }],
-    ['html', { open: 'never' }],
-    ...(process.env.CI ? [['github'] as const] : []),
-  ],
+  reporter: seedRun
+    ? 'list'
+    : [
+        ['list', { printSteps: true }],
+        ['html', { open: 'never' }],
+        ...(process.env.CI ? [['github'] as const] : []),
+      ],
 
   use: {
     baseURL: env.BASE_URL,
@@ -20,12 +24,21 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
 
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-  ],
+  projects: seedRun
+    ? [
+        {
+          name: 'seeds',
+          testDir: './seeds',
+          timeout: 0,
+          use: { ...devices['Desktop Chrome'] },
+        },
+      ]
+    : [
+        {
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'] },
+        },
+      ],
 
   webServer: {
     command: 'node scripts/e2e-server.mjs',

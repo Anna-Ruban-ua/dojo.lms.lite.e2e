@@ -9,7 +9,8 @@
     "test:smoke": "playwright test --grep @smoke",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "seed": "SEED=1 playwright test --debug=cli"
   },
   "repository": {
     "type": "git",

@@ -7,16 +7,15 @@ description: Opens a pull request for the current branch of this repo (dojo.lms.
 
 Turns a finished feature branch into a pull request into `main`.
 The user reviews **Files changed** and merges the PR — this skill never merges.
+Follow the Git rules in `CLAUDE.md` (branch names, commit style, no AI attribution, private files).
 
 ## 1. Preconditions — stop and report if any fails
 
 - Current branch is **not** `main`.
-- Branch name follows `<type>/<short-kebab-description>`, where `type` is one of
-  `feat`, `fix`, `test`, `chore`, `ci`, `docs`, `refactor`. If not — tell the user, do not rename it yourself.
+- Branch name follows the Git rules in `CLAUDE.md`. If not — tell the user, do not rename it yourself.
 - `git status` is clean. If there are uncommitted changes — list them and ask; do not commit on your own.
 - The branch has commits that `main` does not have: `git log main..HEAD --oneline` is not empty.
-- No private files are tracked: `git ls-files` must not contain `PLAN.md`, `HANDOFF.md`,
-  `.claude/course-notes/` or `.claude/skills/coursework-mentor/`.
+- No private files from the Git rules in `CLAUDE.md` are tracked: check `git ls-files`.
 
 ## 2. Checks — all must pass
 
@@ -29,6 +28,8 @@ npm test
 ```
 
 On failure, show the relevant part of the output and stop. Do not create the PR and do not try to fix the code unless the user asks.
+
+Then dispatch the `code-reviewer` agent on the branch and show its report. If it has Critical or Important findings, stop and ask the user whether to fix them first.
 
 ## 3. Collect what changed
 
@@ -93,6 +94,6 @@ Give the user the PR URL and remind them of the next steps, in the language of t
 ## Never
 
 - Merge, close or approve the PR.
-- Push to `main` or use `--force`.
-- Commit, amend or rebase without being asked.
-- Skip the checks in step 2.
+- Break the Git rules in `CLAUDE.md`.
+- Amend or rebase without being asked.
+- Skip the checks or the review in step 2.
