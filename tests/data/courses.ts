@@ -67,6 +67,8 @@ export const buildQuiz = (
   };
 };
 
+export const sumSolution = 'function solve(a, b) {\n  return a + b;\n}';
+
 export const buildCodeExercise = (
   overrides?: Partial<Omit<Exercise, 'kind'>>,
 ): CodeExercise => {
@@ -96,3 +98,7 @@ export const wrongOption = (quiz: Quiz): string => {
   if (option === undefined) throw new Error('quiz has no wrong option');
   return option;
 };
+
+export const buildHomeworkAnswer = (): string => faker.lorem.sentences(2);
+
+export const buildReviewFeedback = (): string => faker.lorem.sentence();
