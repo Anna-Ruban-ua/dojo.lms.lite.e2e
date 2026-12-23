@@ -38,6 +38,8 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - Each `e2e-server` run starts with a fresh DB that holds only seed data. Tests clean up their own data through fixtures.
 - Deleting a course asks for confirmation through a native `confirm`. Register the handler before the click (`ConfirmDialog`).
 - API errors come back as `{ error: message }`.
+- Emails are stored and shown in lowercase; `createUniqueUser` emails contain uppercase letters, so compare a shown email with `email.toLowerCase()`.
+- The "Перейти до навчання" link appears only for an enrolled user in a course with at least one chapter; without chapters the page says "Ви записані на курс."
 - The session is an httpOnly cookie. Saved states live in `.auth/` and are not committed.
 
 ## Code
