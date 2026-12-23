@@ -3,15 +3,20 @@ import {
   AuthController,
   ChapterController,
   CourseController,
+  ExerciseController,
   UserController,
 } from '@api';
 import {
   adminUser,
   buildChapter,
+  buildCodeExercise,
   buildCourse,
+  buildQuiz,
   createUniqueUser,
   type Chapter,
+  type CodeExercise,
   type Course,
+  type Quiz,
   type UserData,
 } from '@data';
 import { env } from '@config';
@@ -22,6 +27,7 @@ type ApiFixtures = {
     users: UserController;
     courses: CourseController;
     chapters: ChapterController;
+    exercises: ExerciseController;
   };
 };
 
@@ -39,6 +45,9 @@ type TestFixtures = {
   publishedCourse: Course & { id: string };
   chapterOptions: ChapterOptions;
   courseChapters: ThreeOf<CourseChapter>;
+  chapterQuiz: Quiz & { id: string; chapterId: string };
+  codeExerciseOptions: Partial<Omit<CodeExercise, 'kind'>>;
+  chapterCodeExercise: CodeExercise & { id: string; chapterId: string };
   enrolledStudent: UserData;
 };
 
@@ -57,6 +66,7 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
         users: new UserController(context),
         courses: new CourseController(context),
         chapters: new ChapterController(context),
+        exercises: new ExerciseController(context),
       });
       await context.dispose();
     },
@@ -117,6 +127,35 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     const { first, second, third } = chapterOptions;
 
     await use([await create(first), await create(second), await create(third)]);
+  },
+
+  chapterQuiz: async ({ adminApi, publishedCourse, courseChapters }, use) => {
+    const [first] = courseChapters;
+    const quiz = buildQuiz();
+    const { id } = await adminApi.exercises.createQuiz(
+      publishedCourse.id,
+      first.id,
+      quiz,
+    );
+
+    await use({ ...quiz, id, chapterId: first.id });
+  },
+
+  codeExerciseOptions: [{}, { option: true }],
+
+  chapterCodeExercise: async (
+    { adminApi, publishedCourse, courseChapters, codeExerciseOptions },
+    use,
+  ) => {
+    const [first] = courseChapters;
+    const exercise = buildCodeExercise(codeExerciseOptions);
+    const { id } = await adminApi.exercises.createCodeExercise(
+      publishedCourse.id,
+      first.id,
+      exercise,
+    );
+
+    await use({ ...exercise, id, chapterId: first.id });
   },
 
   coursesToDelete: async ({ adminApi }, use) => {

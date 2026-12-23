@@ -25,6 +25,9 @@ export type Exercise = {
   tests: { input: unknown[]; expected: unknown }[];
 };
 
+export type Quiz = Exercise & { kind: 'QUIZ' };
+export type CodeExercise = Exercise & { kind: 'CODE' };
+
 const suffix = () => `${Date.now()}${faker.string.alphanumeric(4)}`;
 
 export const buildCourse = (overrides?: Partial<Course>): Course => {
@@ -50,7 +53,7 @@ export const buildChapter = (overrides?: Partial<Chapter>): Chapter => {
 
 export const buildQuiz = (
   overrides?: Partial<Omit<Exercise, 'kind'>>,
-): Exercise => {
+): Quiz => {
   const options = faker.helpers.uniqueArray(() => faker.word.noun(), 4);
   return {
     title: faker.lorem.words(3) + `-${suffix()}`,
@@ -66,7 +69,7 @@ export const buildQuiz = (
 
 export const buildCodeExercise = (
   overrides?: Partial<Omit<Exercise, 'kind'>>,
-): Exercise => {
+): CodeExercise => {
   return {
     title: faker.lorem.words(3) + `-${suffix()}`,
     kind: 'CODE',
@@ -80,4 +83,16 @@ export const buildCodeExercise = (
     ],
     ...overrides,
   };
+};
+
+export const correctOption = (quiz: Quiz): string => {
+  const option = quiz.options[quiz.answer];
+  if (option === undefined) throw new Error('quiz answer is out of options');
+  return option;
+};
+
+export const wrongOption = (quiz: Quiz): string => {
+  const option = quiz.options.find((_, index) => index !== quiz.answer);
+  if (option === undefined) throw new Error('quiz has no wrong option');
+  return option;
 };

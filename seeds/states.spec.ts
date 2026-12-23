@@ -1,5 +1,5 @@
 import { test } from '@fixtures';
-import { adminUser, studentUser } from '@data';
+import { adminUser, correctOption, studentUser } from '@data';
 
 test.describe('admin', () => {
   test.use({ userToLogin: adminUser, courseOptions: { published: false } });
@@ -65,6 +65,22 @@ test('seed: enrolled student with course chapters', async ({
   await studentPage.goto(`/courses/${publishedCourse.id}`);
   console.log(
     `SEED_READY courseId=${publishedCourse.id} student=${enrolledStudent.email} chapterIds=${courseChapters.map((c) => c.id).join(',')}`,
+  );
+  await studentPage.pause();
+});
+
+test('seed: enrolled student with exercises', async ({
+  studentPage,
+  enrolledStudent: _enrolledStudent,
+  publishedCourse,
+  chapterQuiz,
+  chapterCodeExercise,
+}) => {
+  await studentPage.goto(
+    `/learn/${publishedCourse.id}/${chapterQuiz.chapterId}`,
+  );
+  console.log(
+    `SEED_READY courseId=${publishedCourse.id} quiz="${chapterQuiz.title}" answer=${correctOption(chapterQuiz)} code="${chapterCodeExercise.title}"`,
   );
   await studentPage.pause();
 });

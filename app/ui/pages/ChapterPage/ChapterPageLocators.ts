@@ -27,4 +27,19 @@ export class ChapterPageLocators extends BaseLocator {
   readonly toResultsLink: Locator = this.page.getByRole('link', {
     name: 'До результатів →',
   });
+  readonly lessonTabs: Locator = this.page.getByRole('tablist', {
+    name: 'Матеріали розділу',
+  });
+
+  readonly exerciseCardByTitle = (title: string): Locator =>
+    this.page
+      .getByRole('tabpanel')
+      .getByRole('article')
+      .filter({
+        has: this.page.getByRole('heading', {
+          level: 3,
+          name: title,
+          exact: true,
+        }),
+      });
 }

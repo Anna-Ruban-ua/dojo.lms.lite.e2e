@@ -1,10 +1,16 @@
 import { expect, type Response } from '@playwright/test';
+import {
+  CodeExerciseComponent,
+  LessonTabsComponent,
+  QuizComponent,
+} from '../../components';
 import { BasePage } from '../BasePage';
 import { ChapterPageLocators } from './ChapterPageLocators';
 
 export class ChapterPage extends BasePage {
   readonly url = '/learn';
   readonly locators: ChapterPageLocators = new ChapterPageLocators(this.page);
+  readonly lessonTabs = new LessonTabsComponent(this.locators.lessonTabs);
 
   async openChapter(
     courseId: string,
@@ -23,6 +29,14 @@ export class ChapterPage extends BasePage {
 
   async markAsRead() {
     await this.locators.markAsReadButton.click();
+  }
+
+  quizByTitle(title: string): QuizComponent {
+    return new QuizComponent(this.locators.exerciseCardByTitle(title));
+  }
+
+  codeExerciseByTitle(title: string): CodeExerciseComponent {
+    return new CodeExerciseComponent(this.locators.exerciseCardByTitle(title));
   }
 
   async expectChapter(title: string): Promise<void> {

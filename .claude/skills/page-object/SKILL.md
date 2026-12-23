@@ -58,6 +58,15 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
 - A method that returns a component for a dynamic locator returns a new component: `courseCardByTitle(title): CourseCardComponent`.
 - Native dialogs go through `ConfirmDialog` from `app/ui/modals`; start `acceptNext()` before the click that opens the dialog.
 - `expect*` methods only for a check that is repeated in several tests: `async expectX(): Promise<void>`, web-first assertions only, with a custom message on count checks. The name must start with `expect` (ESLint counts it as an assertion).
+- Texts a test compares with (messages, fixed labels it passes to a method) are an exported `as const` object in the locators file, re-exported from the page or component file, with a type from its values when a method takes them:
+  ```ts
+  export const QuizMessage = {
+    correct: '✓ Правильно!',
+    wrong: 'Відповідь неправильна. Спробуйте ще раз.',
+  } as const;
+  export const LessonTab = { notes: 'Конспект', exercises: 'Вправи' } as const;
+  export type LessonTab = (typeof LessonTab)[keyof typeof LessonTab];
+  ```
 
 ## 5. Component
 
