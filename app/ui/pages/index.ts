@@ -6,3 +6,4 @@ export { AdminCoursePage } from './AdminCoursePage/AdminCoursePage';
 export { CoursePage } from './CoursePage/CoursePage';
 export { DashboardPage } from './DashboardPage/DashboardPage';
 export { ChapterPage } from './ChapterPage/ChapterPage';
+export { AdminChapterPage } from './AdminChapterPage/AdminChapterPage';
