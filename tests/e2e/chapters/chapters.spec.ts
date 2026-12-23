@@ -47,43 +47,6 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
   });
 
   test.describe('student', () => {
-    test(
-      '[E2E-0503] Student walks through all chapters forward and back',
-      { tag: '@student' },
-      async ({
-        studentPage,
-        enrolledStudent: _enrolledStudent,
-        publishedCourse,
-        courseChapters,
-      }) => {
-        const coursePage = new CoursePage(studentPage);
-        const chapterPage = new ChapterPage(studentPage);
-        const [first, ...rest] = courseChapters;
-
-        await coursePage.openCourse(publishedCourse.id);
-        await coursePage.goToLearning();
-        await chapterPage.expectChapter(first.title);
-        await expect(chapterPage.locators.previousChapterLink).toBeHidden();
-
-        await test.step('forward with «Наступний розділ →»', async () => {
-          for (const chapter of rest) {
-            await chapterPage.nextChapter();
-            await chapterPage.expectChapter(chapter.title);
-          }
-          await expect(chapterPage.locators.nextChapterLink).toBeHidden();
-          await expect(chapterPage.locators.toResultsLink).toBeVisible();
-        });
-
-        await test.step('back with «← Попередній розділ»', async () => {
-          for (const chapter of courseChapters.slice(0, -1).reverse()) {
-            await chapterPage.previousChapter();
-            await chapterPage.expectChapter(chapter.title);
-          }
-          await expect(chapterPage.locators.previousChapterLink).toBeHidden();
-        });
-      },
-    );
-
     test.describe('draft chapter', () => {
       test.use({ chapterOptions: { second: { published: false } } });
 
@@ -122,6 +85,47 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
           });
         },
       );
+    });
+
+    test(
+      '[E2E-0503] Student walks through all chapters forward and back',
+      { tag: '@student' },
+      async ({
+        studentPage,
+        enrolledStudent: _enrolledStudent,
+        publishedCourse,
+        courseChapters,
+      }) => {
+        const coursePage = new CoursePage(studentPage);
+        const chapterPage = new ChapterPage(studentPage);
+        const [first, ...rest] = courseChapters;
+
+        await coursePage.openCourse(publishedCourse.id);
+        await coursePage.goToLearning();
+        await chapterPage.expectChapter(first.title);
+        await expect(chapterPage.locators.previousChapterLink).toBeHidden();
+
+        await test.step('forward with «Наступний розділ →»', async () => {
+          for (const chapter of rest) {
+            await chapterPage.nextChapter();
+            await chapterPage.expectChapter(chapter.title);
+          }
+          await expect(chapterPage.locators.nextChapterLink).toBeHidden();
+          await expect(chapterPage.locators.toResultsLink).toBeVisible();
+        });
+
+        await test.step('back with «← Попередній розділ»', async () => {
+          for (const chapter of courseChapters.slice(0, -1).reverse()) {
+            await chapterPage.previousChapter();
+            await chapterPage.expectChapter(chapter.title);
+          }
+          await expect(chapterPage.locators.previousChapterLink).toBeHidden();
+        });
+      },
+    );
+
+    test.describe('draft published by admin', () => {
+      test.use({ chapterOptions: { second: { published: false } } });
 
       test(
         '[E2E-0504] Chapter published by admin appears for the enrolled student',
