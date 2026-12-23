@@ -1,5 +1,10 @@
 import { test } from '@fixtures';
-import { adminUser, correctOption, studentUser } from '@data';
+import {
+  adminUser,
+  buildHomeworkAnswer,
+  correctOption,
+  studentUser,
+} from '@data';
 
 test.describe('admin', () => {
   test.use({ userToLogin: adminUser, courseOptions: { published: false } });
@@ -83,4 +88,29 @@ test('seed: enrolled student with exercises', async ({
     `SEED_READY courseId=${publishedCourse.id} quiz="${chapterQuiz.title}" answer=${correctOption(chapterQuiz)} code="${chapterCodeExercise.title}"`,
   );
   await studentPage.pause();
+});
+
+test.describe('admin with submitted homework', () => {
+  test.use({ userToLogin: adminUser });
+
+  test('seed: admin with submitted homework', async ({
+    page,
+    adminCoursePage,
+    studentApi,
+    enrolledStudent,
+    publishedCourse,
+    courseChapters,
+  }) => {
+    const [first] = courseChapters;
+    await studentApi.learning.submitHomework(
+      publishedCourse.id,
+      first.id,
+      buildHomeworkAnswer(),
+    );
+    await adminCoursePage.openCourse(publishedCourse.id);
+    console.log(
+      `SEED_READY courseId=${publishedCourse.id} chapterId=${first.id} student=${enrolledStudent.email}`,
+    );
+    await page.pause();
+  });
 });

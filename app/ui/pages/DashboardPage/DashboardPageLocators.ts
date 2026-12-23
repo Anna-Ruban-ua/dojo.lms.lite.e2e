@@ -6,4 +6,13 @@ export class DashboardPageLocators extends BaseLocator {
     name: 'Моє навчання',
   });
   readonly dashboardGreeting: Locator = this.page.getByText(/Вітаємо/);
+
+  readonly courseCardByTitle = (title: string): Locator =>
+    this.page.getByRole('article').filter({
+      has: this.page.getByRole('heading', {
+        level: 2,
+        name: title,
+        exact: true,
+      }),
+    });
 }

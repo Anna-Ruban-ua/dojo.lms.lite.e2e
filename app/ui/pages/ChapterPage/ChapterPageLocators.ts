@@ -1,4 +1,5 @@
 import { type Locator } from '@playwright/test';
+import { LessonTab } from '../../components';
 import { BaseLocator } from '../BaseLocator';
 
 export class ChapterPageLocators extends BaseLocator {
@@ -42,4 +43,7 @@ export class ChapterPageLocators extends BaseLocator {
           exact: true,
         }),
       });
+  readonly homeworkPanel: Locator = this.page.getByRole('tabpanel', {
+    name: LessonTab.homework,
+  });
 }

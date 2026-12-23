@@ -17,7 +17,7 @@ Adds preconditions that tests request by name. See [references/ExampleFixtures.m
 - Page objects: `pagesFixtures.ts`.
 - Data created through the API, and its cleanup: `apiFixtures.ts`.
 - Sessions and signed-in contexts of the default page: `authFixtures.ts`.
-- Extra signed-in pages for tests with two users (`adminPage`, `studentPage`): `rolePagesFixtures.ts`.
+- Extra signed-in pages for tests with two users (`adminPage`, `studentPage`) and the student's own API (`studentApi`): `rolePagesFixtures.ts`.
 - A new file only for a new kind of fixture. It extends the test whose fixtures it depends on (`apiTest.extend`) and joins `mergeTests` in `tests/fixtures/index.ts`.
 
 ## 3. Shape
@@ -34,7 +34,7 @@ name: async ({ adminApi, otherFixture }, use) => {
 - Data comes from builders in `tests/data` (`buildCourse`, `buildChapter`, `createUniqueUser`) and is unique per test.
 - `use()` gets what the test needs: the built data plus the ids the API returned (`{ ...course, id }`).
 - A fixture that only links existing fixtures (a student enrolled in a course) passes on the entity it changes (`use(student)`); the test takes the rest from their own fixtures (`publishedCourse`).
-- Set state through the admin API whenever an admin endpoint can do it (`addStudent` rather than enrolling as the student): it costs no extra sign-in. Sign in as the user only when the endpoint is the user's own (progress, homework).
+- Set state through the admin API whenever an admin endpoint can do it (`addStudent` rather than enrolling as the student): it costs no extra sign-in. When the endpoint is the user's own (progress, attempts, homework), use `studentApi.learning`: it reuses the sign-in of `studentPage`.
 - Cleanup goes after `use()` and runs even when the test fails. If the test itself may delete the entity, cleanup accepts 404 (`deleteCourseIfExists`).
 - The LMS deletes chapters, enrollments and progress together with their course or user (`ON DELETE CASCADE`). A fixture that only adds those needs no cleanup of its own.
 - A list the test fills (`coursesToDelete`, `usersToDelete`) is for entities created in the UI: the test pushes ids, the fixture deletes them after `use()`.

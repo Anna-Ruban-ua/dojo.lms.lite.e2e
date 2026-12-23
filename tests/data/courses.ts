@@ -25,6 +25,20 @@ export type Exercise = {
   tests: { input: unknown[]; expected: unknown }[];
 };
 
+export type HomeworkStatus = 'PENDING' | 'REVISION' | 'ACCEPTED';
+
+export type HomeworkSubmission = {
+  id: string;
+  content: string;
+  status: HomeworkStatus;
+  feedback: string;
+};
+
+export type HomeworkReview = {
+  status: Exclude<HomeworkStatus, 'PENDING'>;
+  feedback: string;
+};
+
 export type Quiz = Exercise & { kind: 'QUIZ' };
 export type CodeExercise = Exercise & { kind: 'CODE' };
 
@@ -67,6 +81,8 @@ export const buildQuiz = (
   };
 };
 
+export const sumSolution = 'function solve(a, b) {\n  return a + b;\n}';
+
 export const buildCodeExercise = (
   overrides?: Partial<Omit<Exercise, 'kind'>>,
 ): CodeExercise => {
@@ -96,3 +112,7 @@ export const wrongOption = (quiz: Quiz): string => {
   if (option === undefined) throw new Error('quiz has no wrong option');
   return option;
 };
+
+export const buildHomeworkAnswer = (): string => faker.lorem.sentences(2);
+
+export const buildReviewFeedback = (): string => faker.lorem.sentence();

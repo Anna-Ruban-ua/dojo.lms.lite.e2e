@@ -21,7 +21,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
   - `pagesFixtures`: page objects;
   - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments and exercises; users and courses are deleted after the test, chapters, enrollments and exercises go with them;
   - `authFixtures`: login via `storageState`, `userRequest`;
-  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users.
+  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`).
 
   All of them are merged in `index.ts` with `mergeTests`.
 
@@ -41,7 +41,9 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - Emails are stored and shown in lowercase; `createUniqueUser` emails contain uppercase letters, so compare a shown email with `email.toLowerCase()`.
 - The "Перейти до навчання" link appears only for an enrolled user in a course with at least one chapter; without chapters the page says "Ви записані на курс."
 - A lesson shows the "Відео", "ДЗ" and "Вправи" tabs only when the chapter has a video, homework or exercises. A reload opens "Конспект" again.
-- JavaScript exercises run in the browser. A run that ends in an error (syntax, no `solve`, the 5-second limit) is not sent to the server, so it is not saved.
+- JavaScript exercises run in the browser. A run that ends in an error (syntax, no `solve`, the 5-second limit) is not sent to the server, so it is not saved. The server trusts the `passed` flag the browser sends.
+- A chapter counts as completed on the dashboard only when it is read, every exercise has a passed attempt and its homework (if it has one) is accepted.
+- Accepted homework cannot be submitted again (409). The admin API has no list of submissions: a submission id comes from the student's `GET /api/courses/:id/chapters/:chapterId`.
 - The session is an httpOnly cookie. Saved states live in `.auth/` and are not committed.
 
 ## Code

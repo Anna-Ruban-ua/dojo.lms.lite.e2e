@@ -5,3 +5,7 @@ export * from './ChapterFormComponent/ChapterFormComponent';
 export * from './LessonTabsComponent/LessonTabsComponent';
 export * from './QuizComponent/QuizComponent';
 export * from './CodeExerciseComponent/CodeExerciseComponent';
+export * from './FormMessage';
+export * from './HomeworkComponent/HomeworkComponent';
+export * from './HomeworkReviewComponent/HomeworkReviewComponent';
+export * from './DashboardCourseCardComponent/DashboardCourseCardComponent';
