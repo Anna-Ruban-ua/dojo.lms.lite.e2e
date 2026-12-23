@@ -29,6 +29,7 @@ type TestFixtures = {
   student: UserData;
   courseOptions: Partial<Course>;
   publishedCourse: Course & { id: string };
+  enrolledStudent: UserData;
 };
 
 export const test = base.extend<TestFixtures, ApiFixtures>({
@@ -80,6 +81,11 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
 
     await use({ ...course, id });
     await adminApi.courses.deleteCourse(id);
+  },
+
+  enrolledStudent: async ({ adminApi, student, publishedCourse }, use) => {
+    await adminApi.courses.addStudent(publishedCourse.id, student.email);
+    await use(student);
   },
 
   coursesToDelete: async ({ adminApi }, use) => {
