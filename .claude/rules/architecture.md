@@ -17,6 +17,7 @@ paths:
 ## API
 
 - `app/api/<Entity>Controller.ts` takes an `APIRequestContext` and has one method per endpoint. Each method checks the expected status with `expect(response.status(), '<message>')` and returns the parsed body the caller needs.
+- An `expect` message states the expectation (`'course should be created'`), never the failure (`'course was not created'`): Playwright shows it as the step title in traces and reports, passed steps included.
 - Controllers serve preconditions and cleanup. Tests that check an API response call `userRequest.fetch` themselves.
 - A cleanup method that may run after the entity was already deleted accepts 404 too (`deleteCourseIfExists`).
 
