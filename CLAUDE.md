@@ -16,12 +16,14 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - `app/ui/components`: parts of pages (header, card, form), split into actions and locators the same way. They extend `BaseComponent.ts` and take `root: Locator`.
 - `app/ui/modals`: native dialogs (`ConfirmDialog`).
 - `app/api`: controllers for HTTP requests to the LMS, used for preconditions and cleanup, not for assertions.
+- `app/utils`: helpers shared by fixtures and seeds (`cachedStorageState` keeps one session per user in `.auth/`).
 - `tests/fixtures`:
   - `pagesFixtures`: page objects;
-  - `apiFixtures`: admin API, plus test users and courses with cleanup;
-  - `authFixtures`: login via `storageState`, `userRequest`.
+  - `apiFixtures`: admin API, plus test users, courses and enrollments with cleanup;
+  - `authFixtures`: login via `storageState`, `userRequest`;
+  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users.
 
-  All three are merged in `index.ts` with `mergeTests`.
+  All of them are merged in `index.ts` with `mergeTests`.
 
 - `tests/data`: shared builders and data (`users`, `courses`).
 - `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
