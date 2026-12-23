@@ -43,6 +43,8 @@ name: async ({ adminApi, otherFixture }, use) => {
 
 - Test scope by default. Worker scope (`[fn, { scope: 'worker' }]`) only for what is safe to share between tests and never changed by them: the admin API.
 - A fixture whose input a test may change takes an option fixture: `xOptions: [{}, { option: true }]`, read inside the fixture and set by `test.use({ xOptions: { … } })`.
+- An option value is an object, never an array: `test.use` reads an array as `[value, fixtureOptions]` and silently takes only its first element. For several items, key them by name (`chapterOptions: { second: { published: false } }`).
+- A fixture that creates a fixed number of items types them as a tuple (`[T, T, T]`), so tests destructure them without `!`.
 
 ## 5. Contexts and sessions
 
