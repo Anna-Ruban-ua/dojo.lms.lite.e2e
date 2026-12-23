@@ -23,6 +23,12 @@ test.describe('Quiz', { tag: '@exercises' }, () => {
       await test.step('wrong answer', async () => {
         await quiz.answer(wrongOption(chapterQuiz));
         await expect(quiz.locators.result).toHaveText(QuizMessage.wrong);
+      });
+
+      await test.step('not solved after reload', async () => {
+        await studentPage.reload();
+        await chapterPage.lessonTabs.open(LessonTab.exercises);
+
         await expect(quiz.locators.doneBadge).toBeHidden();
       });
 
