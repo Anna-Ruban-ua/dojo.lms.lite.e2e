@@ -32,4 +32,26 @@ export class AdminCoursePage extends BasePage {
     await this.locators.deleteButton.click();
     return dialogMessage;
   }
+
+  async moveChapterUp(title: string) {
+    await this.locators.moveUpButton(title).click();
+  }
+
+  async moveChapterDown(title: string) {
+    await this.locators.moveDownButton(title).click();
+  }
+
+  async addStudent(email: string) {
+    await this.locators.studentEmailInput.fill(email);
+    await this.locators.addStudentButton.click();
+  }
+
+  async revokeStudent(email: string): Promise<string> {
+    const dialogMessage = this.confirmDialog.acceptNext();
+    await this.locators
+      .studentRowByEmail(email)
+      .getByRole('button', { name: 'Відкликати доступ' })
+      .click();
+    return dialogMessage;
+  }
 }
