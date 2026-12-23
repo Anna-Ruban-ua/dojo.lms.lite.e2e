@@ -21,8 +21,9 @@ export async function cachedStorageState(
   if (check.status() !== 200) {
     await new AuthController(context).signIn(user);
     mkdirSync('.auth', { recursive: true });
-    writeFileSync(`${path}.tmp`, JSON.stringify(await context.storageState()));
-    renameSync(`${path}.tmp`, path);
+    const tmpPath = `${path}.${process.pid}.tmp`;
+    writeFileSync(tmpPath, JSON.stringify(await context.storageState()));
+    renameSync(tmpPath, path);
   }
   await context.dispose();
 
