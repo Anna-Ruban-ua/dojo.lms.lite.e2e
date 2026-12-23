@@ -44,7 +44,10 @@ test.describe('Course files', { tag: '@files' }, () => {
           );
 
           await adminCoursePage.openCourse(publishedCourse.id);
-          await expect(adminCoursePage.locators.attachmentLinks).toHaveCount(0);
+          await expect(
+            adminCoursePage.locators.attachmentLinks,
+            'course materials should stay empty',
+          ).toHaveCount(0);
         },
       );
     }
@@ -93,10 +96,12 @@ test.describe('Course files', { tag: '@files' }, () => {
         expect(response.status(), 'file API should return 200').toBe(200);
       });
 
-      await adminApi.courses.revokeStudent(
-        publishedCourse.id,
-        enrolledStudent.email,
-      );
+      await test.step('admin revokes access', async () => {
+        await adminApi.courses.revokeStudent(
+          publishedCourse.id,
+          enrolledStudent.email,
+        );
+      });
 
       await test.step('revoked student is forbidden', async () => {
         const response = await studentRequest.get(fileUrl);
