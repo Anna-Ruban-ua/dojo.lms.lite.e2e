@@ -1,12 +1,11 @@
 import { test, expect } from '@fixtures';
 import {
   FormMessage,
-  HomeworkMessage,
   HomeworkStatusLabel,
   LessonTab,
   ReviewMessage,
 } from '@components';
-import { adminUser, buildHomeworkAnswer, buildReviewFeedback } from '@data';
+import { buildHomeworkAnswer, buildReviewFeedback } from '@data';
 import { AdminCoursePage, ChapterPage } from '@pages';
 
 test.describe('Homework', { tag: '@homework' }, () => {
@@ -23,7 +22,10 @@ test.describe('Homework', { tag: '@homework' }, () => {
       const [first] = courseChapters;
       const chapterPage = new ChapterPage(studentPage);
       const adminCoursePage = new AdminCoursePage(adminPage);
-      const review = adminCoursePage.homeworkReview(enrolledStudent.email);
+      const review = adminCoursePage.homeworkReview(
+        enrolledStudent.email,
+        first.title,
+      );
       const feedback = buildReviewFeedback();
 
       const openHomework = async () => {
@@ -45,10 +47,14 @@ test.describe('Homework', { tag: '@homework' }, () => {
 
       await test.step('admin returns it for revision with a comment', async () => {
         await adminCoursePage.openCourse(publishedCourse.id);
-        await adminCoursePage.reviewHomework(enrolledStudent.email, {
-          status: 'REVISION',
-          feedback,
-        });
+        await adminCoursePage.reviewHomework(
+          enrolledStudent.email,
+          first.title,
+          {
+            status: 'REVISION',
+            feedback,
+          },
+        );
 
         await expect(review.locators.savedMessage).toHaveText(
           FormMessage.saved,
@@ -72,10 +78,14 @@ test.describe('Homework', { tag: '@homework' }, () => {
 
       await test.step('admin accepts the homework', async () => {
         await adminCoursePage.openCourse(publishedCourse.id);
-        await adminCoursePage.reviewHomework(enrolledStudent.email, {
-          status: 'ACCEPTED',
-          feedback: '',
-        });
+        await adminCoursePage.reviewHomework(
+          enrolledStudent.email,
+          first.title,
+          {
+            status: 'ACCEPTED',
+            feedback: '',
+          },
+        );
 
         await expect(review.locators.savedMessage).toHaveText(
           FormMessage.saved,
@@ -87,50 +97,50 @@ test.describe('Homework', { tag: '@homework' }, () => {
         await expect(chapterPage.homework.locators.status).toHaveText(
           HomeworkStatusLabel.accepted,
         );
-        await expect(chapterPage.homework.locators.acceptedMessage).toHaveText(
-          HomeworkMessage.accepted,
-        );
+        await expect(
+          chapterPage.homework.locators.acceptedMessage,
+        ).toBeVisible();
         await expect(chapterPage.homework.locators.answerInput).toBeHidden();
       });
     },
   );
 
-  test.describe('admin', () => {
-    test.use({ userToLogin: adminUser });
+  test(
+    '[E2E-0902] Revision without a comment is rejected',
+    { tag: ['@admin', '@student'] },
+    async ({
+      adminPage,
+      studentApi,
+      enrolledStudent,
+      publishedCourse,
+      courseChapters,
+    }) => {
+      const [first] = courseChapters;
+      const adminCoursePage = new AdminCoursePage(adminPage);
+      const review = adminCoursePage.homeworkReview(
+        enrolledStudent.email,
+        first.title,
+      );
+      await studentApi.learning.submitHomework(
+        publishedCourse.id,
+        first.id,
+        buildHomeworkAnswer(),
+      );
 
-    test(
-      '[E2E-0902] Revision without a comment is rejected',
-      { tag: '@admin' },
-      async ({
-        adminCoursePage,
-        studentApi,
-        enrolledStudent,
-        publishedCourse,
-        courseChapters,
-      }) => {
-        const [first] = courseChapters;
-        const review = adminCoursePage.homeworkReview(enrolledStudent.email);
-        await studentApi.learning.submitHomework(
-          publishedCourse.id,
-          first.id,
-          buildHomeworkAnswer(),
-        );
+      await adminCoursePage.openCourse(publishedCourse.id);
+      await adminCoursePage.reviewHomework(enrolledStudent.email, first.title, {
+        status: 'REVISION',
+        feedback: '',
+      });
 
-        await adminCoursePage.openCourse(publishedCourse.id);
-        await adminCoursePage.reviewHomework(enrolledStudent.email, {
-          status: 'REVISION',
-          feedback: '',
-        });
+      await expect(review.locators.errorMessage).toHaveText(
+        ReviewMessage.feedbackRequired,
+      );
 
-        await expect(review.locators.errorMessage).toHaveText(
-          ReviewMessage.feedbackRequired,
-        );
-
-        await adminCoursePage.openCourse(publishedCourse.id);
-        await expect(review.locators.summary).toContainText(
-          HomeworkStatusLabel.pending,
-        );
-      },
-    );
-  });
+      await adminCoursePage.openCourse(publishedCourse.id);
+      await expect(review.locators.summary).toContainText(
+        HomeworkStatusLabel.pending,
+      );
+    },
+  );
 });

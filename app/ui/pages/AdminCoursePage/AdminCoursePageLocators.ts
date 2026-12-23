@@ -45,8 +45,11 @@ export class AdminCoursePageLocators extends BaseLocator {
       name: 'Відкликати доступ',
     });
 
-  readonly submissionByEmail = (email: string): Locator =>
-    this.page.getByRole('group').filter({
-      has: this.page.getByText(email.toLowerCase(), { exact: true }),
-    });
+  readonly submission = (email: string, chapterTitle: string): Locator =>
+    this.page
+      .getByRole('group')
+      .filter({
+        has: this.page.getByText(email.toLowerCase(), { exact: true }),
+      })
+      .filter({ hasText: chapterTitle });
 }

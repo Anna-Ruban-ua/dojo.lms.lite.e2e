@@ -52,12 +52,18 @@ export class AdminCoursePage extends BasePage {
     return dialogMessage;
   }
 
-  homeworkReview(email: string): HomeworkReviewComponent {
-    return new HomeworkReviewComponent(this.locators.submissionByEmail(email));
+  homeworkReview(email: string, chapterTitle: string): HomeworkReviewComponent {
+    return new HomeworkReviewComponent(
+      this.locators.submission(email, chapterTitle),
+    );
   }
 
-  async reviewHomework(email: string, review: HomeworkReview) {
-    const homeworkReview = this.homeworkReview(email);
+  async reviewHomework(
+    email: string,
+    chapterTitle: string,
+    review: HomeworkReview,
+  ) {
+    const homeworkReview = this.homeworkReview(email, chapterTitle);
     await homeworkReview.open();
     await homeworkReview.review(review);
   }
