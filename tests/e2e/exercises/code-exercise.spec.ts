@@ -1,9 +1,15 @@
 import { test, expect } from '@fixtures';
 import { LessonTab } from '@components';
 import { ChapterPage } from '@pages';
-import { codeSolutionRows, runnerTimeout } from './code-exercise.data';
+import {
+  codeSolutionRows,
+  runnerTimeout,
+  sumExercise,
+} from './code-exercise.data';
 
 test.describe('Code exercise', { tag: '@exercises' }, () => {
+  test.use({ codeExerciseOptions: sumExercise });
+
   for (const row of codeSolutionRows) {
     test(
       `[${row.testId}] JavaScript exercise: ${row.title}`,
@@ -18,6 +24,10 @@ test.describe('Code exercise', { tag: '@exercises' }, () => {
         const exercise = chapterPage.codeExerciseByTitle(
           chapterCodeExercise.title,
         );
+        const codeAfterReload = {
+          submitted: row.code,
+          starter: chapterCodeExercise.starter,
+        }[row.codeAfterReload];
 
         await test.step('run the solution', async () => {
           await chapterPage.openChapter(
@@ -37,7 +47,7 @@ test.describe('Code exercise', { tag: '@exercises' }, () => {
           await chapterPage.lessonTabs.open(LessonTab.exercises);
 
           await expect(exercise.locators.codeInput).toHaveValue(
-            row.codeAfterReload,
+            codeAfterReload,
           );
           await expect(exercise.locators.doneBadge).toBeVisible({
             visible: row.solved,

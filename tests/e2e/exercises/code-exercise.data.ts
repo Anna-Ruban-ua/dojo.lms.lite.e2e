@@ -1,6 +1,4 @@
-import { buildCodeExercise } from '@data';
-
-const { starter } = buildCodeExercise();
+import { type CodeExercise } from '@data';
 
 type CodeSolutionRow = {
   testId: string;
@@ -8,8 +6,16 @@ type CodeSolutionRow = {
   code: string;
   result: 'result' | 'error';
   expected: string;
-  codeAfterReload: string;
+  codeAfterReload: 'submitted' | 'starter';
   solved: boolean;
+};
+
+export const sumExercise: Pick<CodeExercise, 'starter' | 'tests'> = {
+  starter: 'function solve(a, b) {\n  return 0;\n}',
+  tests: [
+    { input: [1, 2], expected: 3 },
+    { input: [-1, 1], expected: 0 },
+  ],
 };
 
 export const runnerTimeout = 10_000;
@@ -21,7 +27,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
     code: 'function solve(a, b) {\n  return a + b;\n}',
     result: 'result',
     expected: '✓ Тест 1\n✓ Тест 2',
-    codeAfterReload: 'function solve(a, b) {\n  return a + b;\n}',
+    codeAfterReload: 'submitted',
     solved: true,
   },
   {
@@ -31,7 +37,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
     result: 'result',
     expected:
       '✗ Тест 1: очікується 3, отримано 2\n✗ Тест 2: очікується 0, отримано -1',
-    codeAfterReload: 'function solve(a, b) {\n  return a * b;\n}',
+    codeAfterReload: 'submitted',
     solved: false,
   },
   {
@@ -40,7 +46,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
     code: 'function solve(a, b) {\n  return a + ;\n}',
     result: 'error',
     expected: "Unexpected token ';'",
-    codeAfterReload: starter,
+    codeAfterReload: 'starter',
     solved: false,
   },
   {
@@ -49,7 +55,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
     code: 'function sum(a, b) {\n  return a + b;\n}',
     result: 'error',
     expected: 'Оголосіть функцію solve',
-    codeAfterReload: starter,
+    codeAfterReload: 'starter',
     solved: false,
   },
   {
@@ -58,7 +64,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
     code: 'function solve() {\n  while (true) {}\n}',
     result: 'error',
     expected: 'Час виконання перевищено (5 секунд)',
-    codeAfterReload: starter,
+    codeAfterReload: 'starter',
     solved: false,
   },
 ];
