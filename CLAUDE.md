@@ -9,6 +9,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - Env: `.env` based on `.env.example`, validated in `app/config/env.ts`. In CI the values come from repository `vars` and `secrets`.
 - Commands: `npm test`, `npm run lint`, `npm run typecheck`, `npm run report`.
 - CI: `.github/workflows/playwright.yml`.
+- Live exploration: `npm run seed -- -g "<seed title>"` runs one seed from `seeds/` (only with `SEED=1`; normal runs and CI never see them) and pauses in a ready state for `npx playwright cli attach`. Steps are in the `page-object` skill.
 
 ## Layers
 
