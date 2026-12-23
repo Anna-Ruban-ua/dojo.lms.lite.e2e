@@ -84,3 +84,15 @@ export const buildCodeExercise = (
     ...overrides,
   };
 };
+
+export const correctOption = (quiz: Quiz): string => {
+  const option = quiz.options[quiz.answer];
+  if (option === undefined) throw new Error('quiz answer is out of options');
+  return option;
+};
+
+export const wrongOption = (quiz: Quiz): string => {
+  const option = quiz.options.find((_, index) => index !== quiz.answer);
+  if (option === undefined) throw new Error('quiz has no wrong option');
+  return option;
+};
