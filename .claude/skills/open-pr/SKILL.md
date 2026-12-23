@@ -29,6 +29,8 @@ npm test
 
 On failure, show the relevant part of the output and stop. Do not create the PR and do not try to fix the code unless the user asks.
 
+Then dispatch the `code-reviewer` agent on the branch and show its report. If it has Critical or Important findings, stop and ask the user whether to fix them first.
+
 ## 3. Collect what changed
 
 ```bash
@@ -94,4 +96,4 @@ Give the user the PR URL and remind them of the next steps, in the language of t
 - Merge, close or approve the PR.
 - Break the Git rules in `CLAUDE.md`.
 - Amend or rebase without being asked.
-- Skip the checks in step 2.
+- Skip the checks or the review in step 2.
