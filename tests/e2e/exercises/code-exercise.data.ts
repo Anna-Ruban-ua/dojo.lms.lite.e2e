@@ -1,4 +1,4 @@
-import { type CodeExercise } from '@data';
+import { type CodeExercise, sumSolution } from '@data';
 
 type CodeSolutionRow = {
   testId: string;
@@ -24,7 +24,7 @@ export const codeSolutionRows: CodeSolutionRow[] = [
   {
     testId: 'E2E-0801',
     title: 'correct solution passes all tests',
-    code: 'function solve(a, b) {\n  return a + b;\n}',
+    code: sumSolution,
     result: 'result',
     expected: '✓ Тест 1\n✓ Тест 2',
     codeAfterReload: 'submitted',
