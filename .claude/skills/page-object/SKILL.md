@@ -67,6 +67,7 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
   export const LessonTab = { notes: 'Конспект', exercises: 'Вправи' } as const;
   export type LessonTab = (typeof LessonTab)[keyof typeof LessonTab];
   ```
+- A text shared by every form of the LMS (the "Збережено" of `RemoteForm`) lives once in `app/ui/components/FormMessage.ts`, not in each locators file.
 
 ## 5. Component
 
