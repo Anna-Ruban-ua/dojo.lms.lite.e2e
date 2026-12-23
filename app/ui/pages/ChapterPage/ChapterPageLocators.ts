@@ -8,9 +8,9 @@ export class ChapterPageLocators extends BaseLocator {
   readonly chapterNavLinks: Locator = this.page
     .getByRole('complementary')
     .getByRole('link');
-  readonly currentChapterLink: Locator = this.page.locator(
-    '[aria-current="page"]',
-  );
+  readonly currentChapterLink: Locator = this.page
+    .getByRole('complementary')
+    .locator('[aria-current="page"]');
   readonly markAsReadButton: Locator = this.page.getByRole('button', {
     name: 'Позначити як прочитане',
   });

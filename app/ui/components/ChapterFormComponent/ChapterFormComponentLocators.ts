@@ -9,7 +9,9 @@ export class ChapterFormComponentLocators extends BaseComponent {
     'Домашнє завдання (Markdown)',
   );
   readonly publishedCheckbox: Locator = this.root.getByLabel('Опубліковано');
-  readonly submitButton: Locator = this.root.getByRole('button');
+  readonly submitButton: Locator = this.root.getByRole('button', {
+    name: 'Зберегти розділ',
+  });
   readonly successMessage: Locator = this.root.getByRole('status');
   readonly errorMessage: Locator = this.root.getByRole('alert');
 }
