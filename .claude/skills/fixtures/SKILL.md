@@ -56,5 +56,5 @@ name: async ({ adminApi, otherFixture }, use) => {
 
 - `npm run lint` and `npm run typecheck` pass.
 - A temporary spec that requests the fixture passes, then is deleted.
-- After the run nothing the fixture created is left in the LMS. Each run starts a fresh DB, so check it in the same run: a last serial test in the temporary spec reads `GET /api/admin/courses` through `adminApi` and finds only seed data.
+- After the run nothing the fixture created is left in the LMS. Each run starts a fresh DB, so check it in the same run: a last serial test in the temporary spec, with `test.use({ userToLogin: adminUser })`, calls `userRequest.get('/api/admin/courses')` and finds only seed data.
 - No comments in the code.
