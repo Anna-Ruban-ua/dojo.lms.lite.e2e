@@ -6,6 +6,9 @@ export const CourseProgressStatus = {
   inProgress: 'У процесі',
 } as const;
 
+export const completedChaptersText = (completed: number, total: number) =>
+  `Завершено розділів: ${completed} / ${total}`;
+
 export class DashboardCourseCardComponentLocators extends BaseComponent {
   readonly statusBadge: Locator = this.root.locator('.badge');
   readonly completedChapters: Locator =
