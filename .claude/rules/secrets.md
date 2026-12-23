@@ -7,7 +7,7 @@
 - `.env` and its variants (`.env.example` stays readable);
 - `.auth/` with saved sessions;
 - `settings.local.json`;
-- environment dumps (`env`, `printenv`) and `$ADMIN_PASSWORD` / `$STUDENT_PASSWORD`;
+- environment dumps (`env`, `printenv`, `export -p`, `declare -x`, bare `set`) and `$ADMIN_PASSWORD` / `$STUDENT_PASSWORD`;
 - recursive `grep` and `rg --hidden` / `--no-ignore` / `-u`, which read ignored files without naming them.
 
 The hook matches the command text, so `process.env` in a command is blocked too: search for `process[.]env`.
@@ -20,10 +20,11 @@ The hook matches the command text, so `process.env` in a command is blocked too:
 A secret can still reach the context (pasted, in an error body, in a CI log):
 
 - never print it in a reply, a file, a commit, a PR or a test title; refer to it by variable name;
-- never log it in code.
+- never log it in code;
+- never print the `env` object from `@config` or any of its password fields, in a script, a test or a one-off command.
 
 ## Code
 
-- Read secrets through `env` from `app/config/env.ts`, never hardcode a value.
+- Read secrets through `env` from `@config` (`app/config/env.ts`), never hardcode a value.
 - A new env var goes into `app/config/env.ts` and `.env.example` (name only); a CI one also into the workflow `env` from `vars` or `secrets`. A new password variable also goes into the `$VAR` pattern of the hook.
 - Seed users' emails from `.env` are not secrets; passwords are.
