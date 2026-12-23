@@ -46,6 +46,7 @@ type TestFixtures = {
   chapterOptions: ChapterOptions;
   courseChapters: ThreeOf<CourseChapter>;
   chapterQuiz: Quiz & { id: string; chapterId: string };
+  codeExerciseOptions: Partial<Omit<CodeExercise, 'kind'>>;
   chapterCodeExercise: CodeExercise & { id: string; chapterId: string };
   enrolledStudent: UserData;
 };
@@ -140,12 +141,14 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     await use({ ...quiz, id, chapterId: first.id });
   },
 
+  codeExerciseOptions: [{}, { option: true }],
+
   chapterCodeExercise: async (
-    { adminApi, publishedCourse, courseChapters },
+    { adminApi, publishedCourse, courseChapters, codeExerciseOptions },
     use,
   ) => {
     const [first] = courseChapters;
-    const exercise = buildCodeExercise();
+    const exercise = buildCodeExercise(codeExerciseOptions);
     const { id } = await adminApi.exercises.createCodeExercise(
       publishedCourse.id,
       first.id,
