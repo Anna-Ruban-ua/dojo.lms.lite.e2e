@@ -1,5 +1,6 @@
 import { test as base } from '@playwright/test';
 import {
+  AttachmentController,
   AuthController,
   ChapterController,
   CourseController,
@@ -13,10 +14,12 @@ import {
   buildCodeExercise,
   buildCourse,
   buildQuiz,
+  buildTextFile,
   createUniqueUser,
   type Chapter,
   type CodeExercise,
   type Course,
+  type FileData,
   type Quiz,
   type UserData,
 } from '@data';
@@ -30,6 +33,7 @@ type ApiFixtures = {
     chapters: ChapterController;
     exercises: ExerciseController;
     reviews: ReviewController;
+    attachments: AttachmentController;
   };
 };
 
@@ -50,6 +54,7 @@ type TestFixtures = {
   chapterQuiz: Quiz & { id: string; chapterId: string };
   codeExerciseOptions: Partial<Omit<CodeExercise, 'kind'>>;
   chapterCodeExercise: CodeExercise & { id: string; chapterId: string };
+  courseFile: FileData & { id: string };
   enrolledStudent: UserData;
 };
 
@@ -70,6 +75,7 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
         chapters: new ChapterController(context),
         exercises: new ExerciseController(context),
         reviews: new ReviewController(context),
+        attachments: new AttachmentController(context),
       });
       await context.dispose();
     },
@@ -159,6 +165,16 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     );
 
     await use({ ...exercise, id, chapterId: first.id });
+  },
+
+  courseFile: async ({ adminApi, publishedCourse }, use) => {
+    const file = buildTextFile();
+    const { id } = await adminApi.attachments.uploadFile(
+      publishedCourse.id,
+      file,
+    );
+
+    await use({ ...file, id });
   },
 
   coursesToDelete: async ({ adminApi }, use) => {
