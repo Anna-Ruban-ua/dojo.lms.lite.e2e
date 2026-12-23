@@ -25,7 +25,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 
   All of them are merged in `index.ts` with `mergeTests`.
 
-- `tests/data`: shared builders and data (`users`, `courses`).
+- `tests/data`: shared types, builders and data (`users`, `courses`, `files`).
 - `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
 - Import aliases (`@pages`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`.
 
