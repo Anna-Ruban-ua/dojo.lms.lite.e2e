@@ -94,21 +94,28 @@ test.use({ courseOptions: { published: false } });
   },
 ```
 
-## Extra page for a second user
+## One sign-in for a second user: API and page
 
 ```ts
-  studentPage: async ({ browser, playwright, student }, use) => {
-    const api = await playwright.request.newContext({
+  studentRequest: async ({ playwright, student }, use) => {
+    const context = await playwright.request.newContext({
       baseURL: env.BASE_URL,
       extraHTTPHeaders: { Origin: env.BASE_URL },
     });
-    await new AuthController(api).signIn(student);
-    const storageState = await api.storageState();
-    await api.dispose();
+    await new AuthController(context).signIn(student);
 
+    await use(context);
+    await context.dispose();
+  },
+
+  studentApi: async ({ studentRequest }, use) => {
+    await use({ learning: new LearningController(studentRequest) });
+  },
+
+  studentPage: async ({ browser, studentRequest }, use) => {
     const context = await browser.newContext({
       baseURL: env.BASE_URL,
-      storageState,
+      storageState: await studentRequest.storageState(),
     });
 
     await use(await context.newPage());
