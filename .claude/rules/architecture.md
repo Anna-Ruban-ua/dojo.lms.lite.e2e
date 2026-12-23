@@ -17,15 +17,13 @@ paths:
 ## API
 
 - `app/api/<Entity>Controller.ts` takes an `APIRequestContext` and has one method per endpoint. Each method checks the expected status with `expect(response.status(), '<message>')` and returns the parsed body the caller needs.
+- An `expect` message states the expectation (`'course should be created'`), never the failure (`'course was not created'`): Playwright shows it as the step title in traces and reports, passed steps included.
 - Controllers serve preconditions and cleanup. Tests that check an API response call `userRequest.fetch` themselves.
 - A cleanup method that may run after the entity was already deleted accepts 404 too (`deleteCourseIfExists`).
 
 ## Fixtures
 
-- `pagesFixtures`, `apiFixtures`, `authFixtures` are merged in `tests/fixtures/index.ts`; a new file joins the same `mergeTests`.
-- Test-scoped data fixtures create through the API, `use()` the result and delete after `use()`.
-- Worker-scoped fixtures hold only what is safe to share: the admin API context.
-- Option fixtures (`[default, { option: true }]`) are the way a test changes a fixture's input (`courseOptions`, `userToLogin`).
+- Every fixture file is merged in `tests/fixtures/index.ts`; a new file joins the same `mergeTests`. How to write one is in the `fixtures` skill.
 - Every API context sets `extraHTTPHeaders: { Origin: env.BASE_URL }`.
 
 ## Data

@@ -9,4 +9,39 @@ export class AdminCoursePageLocators extends BaseLocator {
   readonly deleteButton: Locator = this.page.getByRole('button', {
     name: 'Видалити курс',
   });
+  readonly chaptersPanel: Locator = this.page.locator('section.panel').filter({
+    has: this.page.getByRole('heading', { name: 'Розділи', exact: true }),
+  });
+  readonly chapterLinks: Locator = this.chaptersPanel
+    .getByRole('listitem')
+    .getByRole('link');
+  readonly studentForm: Locator = this.page.locator('form').filter({
+    has: this.page.getByRole('button', { name: 'Додати учасника' }),
+  });
+  readonly studentEmailInput: Locator =
+    this.studentForm.getByLabel('Email студента');
+  readonly addStudentButton: Locator = this.studentForm.getByRole('button', {
+    name: 'Додати учасника',
+  });
+  readonly studentFormSuccess: Locator = this.studentForm.getByRole('status');
+  readonly studentFormError: Locator = this.studentForm.getByRole('alert');
+  readonly participantsHeader: Locator = this.page.getByRole('heading', {
+    name: /^Учасники/,
+  });
+
+  readonly moveUpButton = (title: string): Locator =>
+    this.page.getByRole('button', { name: `↑ ${title}`, exact: true });
+
+  readonly moveDownButton = (title: string): Locator =>
+    this.page.getByRole('button', { name: `↓ ${title}`, exact: true });
+
+  readonly studentRowByEmail = (email: string): Locator =>
+    this.page.getByRole('listitem').filter({
+      has: this.page.getByText(email.toLowerCase(), { exact: true }),
+    });
+
+  readonly revokeButton = (email: string): Locator =>
+    this.studentRowByEmail(email).getByRole('button', {
+      name: 'Відкликати доступ',
+    });
 }

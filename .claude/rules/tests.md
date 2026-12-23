@@ -7,7 +7,7 @@ paths:
 
 ## Naming and tags
 
-- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
+- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, `05` chapters, `06` access, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
 - `describe` carries the area tag (`@auth`, `@roles`, `@courses`); each test carries the role it runs as (`@guest`, `@student`, `@admin`) or the flow (`@sign-up`, `@sign-in`); `@api` when it checks only HTTP.
 - A spec lives in `tests/e2e/<area>/<flow>.spec.ts`. DDT rows live next to it in `<flow>.data.ts` and carry `testId`, so the generated title keeps its ID: `` `[${row.testId}] …` ``.
 
@@ -15,6 +15,8 @@ paths:
 
 - Imports: `test` and `expect` from `@fixtures`, data from `@data`.
 - Signed-in role: `test.use({ userToLogin: adminUser })` on the `describe`. UI login only in tests of login itself.
+- A test with two users, or with a student created for the test, works through `adminPage` / `studentPage` and builds page objects on them (`new CoursePage(studentPage)`).
+- A fixture the test needs only for its side effect is requested with an underscore name (`enrolledStudent: _enrolledStudent`), never through a dummy assertion.
 - Preconditions go through fixtures and the API (`student`, `publishedCourse`, `courseOptions`), not through UI steps.
 - Data the test creates in the UI is cleaned up by a fixture: push its id to `usersToDelete` or `coursesToDelete`. No cleanup code in the test body.
 - Test data comes from builders (`createUniqueUser`, `buildCourse`) with overrides, never hard-coded emails or titles.

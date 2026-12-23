@@ -6,6 +6,6 @@ export class UserController {
   async deleteUser(userId: string) {
     const response = await this.request.delete(`/api/users/${userId}`);
 
-    expect(response.status(), 'user was not deleted').toBe(200);
+    expect(response.status(), 'user should be deleted').toBe(200);
   }
 }

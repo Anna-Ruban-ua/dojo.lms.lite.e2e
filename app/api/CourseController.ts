@@ -11,7 +11,7 @@ export class CourseController {
       data: course,
     });
 
-    expect(response.status(), 'course was not created').toBe(201);
+    expect(response.status(), 'course should be created').toBe(201);
 
     return response.json();
   }
@@ -21,18 +21,44 @@ export class CourseController {
       data: course,
     });
 
-    expect(response.status(), 'course was not updated').toBe(200);
+    expect(response.status(), 'course should be updated').toBe(200);
   }
 
   async deleteCourse(courseId: string) {
     const response = await this.request.delete(`/api/courses/${courseId}`);
 
-    expect(response.status(), 'course was not deleted').toBe(200);
+    expect(response.status(), 'course should be deleted').toBe(200);
   }
 
   async deleteCourseIfExists(courseId: string) {
     const response = await this.request.delete(`/api/courses/${courseId}`);
 
-    expect([200, 404], 'course cleanup failed').toContain(response.status());
+    expect([200, 404], 'course should be deleted or already gone').toContain(
+      response.status(),
+    );
+  }
+
+  async enroll(courseId: string) {
+    const response = await this.request.post(`/api/courses/${courseId}/enroll`);
+
+    expect(response.status(), 'user should be enrolled').toBe(200);
+  }
+
+  async addStudent(courseId: string, email: string) {
+    const response = await this.request.post(
+      `/api/courses/${courseId}/students`,
+      { data: { email } },
+    );
+
+    expect(response.status(), 'student should be added').toBe(200);
+  }
+
+  async revokeStudent(courseId: string, email: string) {
+    const response = await this.request.delete(
+      `/api/courses/${courseId}/students`,
+      { data: { email } },
+    );
+
+    expect(response.status(), 'student access should be revoked').toBe(200);
   }
 }

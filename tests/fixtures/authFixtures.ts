@@ -1,13 +1,9 @@
 import { type APIRequestContext, test as base } from '@playwright/test';
-import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
-import { AuthController } from '@api';
-import { type UserData } from '@data';
+import { cachedStorageState, type Credentials } from '@utils';
 import { env } from '@config';
 
-type UserToLogin = Pick<UserData, 'email' | 'password'>;
-
 type AuthFixtures = {
-  userToLogin: UserToLogin | null;
+  userToLogin: Credentials | null;
   userRequest: APIRequestContext;
 };
 
@@ -20,26 +16,7 @@ export const test = base.extend<AuthFixtures>({
       return;
     }
 
-    const path = `.auth/${userToLogin.email}.json`;
-    const context = await playwright.request.newContext({
-      baseURL: env.BASE_URL,
-      extraHTTPHeaders: { Origin: env.BASE_URL },
-      storageState: existsSync(path) ? path : undefined,
-    });
-
-    const check = await context.get('/dashboard', { maxRedirects: 0 });
-    if (check.status() !== 200) {
-      await new AuthController(context).signIn(userToLogin);
-      mkdirSync('.auth', { recursive: true });
-      writeFileSync(
-        `${path}.tmp`,
-        JSON.stringify(await context.storageState()),
-      );
-      renameSync(`${path}.tmp`, path);
-    }
-    await context.dispose();
-
-    await use(path);
+    await use(await cachedStorageState(playwright.request, userToLogin));
   },
 
   userRequest: async ({ playwright, storageState }, use) => {

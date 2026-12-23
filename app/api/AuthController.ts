@@ -17,7 +17,7 @@ export class AuthController {
       data: user,
     });
 
-    expect(response.status(), 'user was not created').toBe(201);
+    expect(response.status(), 'user should be created').toBe(201);
 
     return response.json();
   }
@@ -29,7 +29,7 @@ export class AuthController {
       data: user,
     });
 
-    expect(response.status(), 'user was not signed in').toBe(200);
+    expect(response.status(), 'user should be signed in').toBe(200);
 
     return response.json();
   }
