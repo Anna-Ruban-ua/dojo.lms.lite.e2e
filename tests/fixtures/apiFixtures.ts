@@ -9,10 +9,14 @@ import {
 import {
   adminUser,
   buildChapter,
+  buildCodeExercise,
   buildCourse,
+  buildQuiz,
   createUniqueUser,
   type Chapter,
+  type CodeExercise,
   type Course,
+  type Quiz,
   type UserData,
 } from '@data';
 import { env } from '@config';
@@ -41,6 +45,8 @@ type TestFixtures = {
   publishedCourse: Course & { id: string };
   chapterOptions: ChapterOptions;
   courseChapters: ThreeOf<CourseChapter>;
+  chapterQuiz: Quiz & { id: string; chapterId: string };
+  chapterCodeExercise: CodeExercise & { id: string; chapterId: string };
   enrolledStudent: UserData;
 };
 
@@ -120,6 +126,33 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     const { first, second, third } = chapterOptions;
 
     await use([await create(first), await create(second), await create(third)]);
+  },
+
+  chapterQuiz: async ({ adminApi, publishedCourse, courseChapters }, use) => {
+    const [first] = courseChapters;
+    const quiz = buildQuiz();
+    const { id } = await adminApi.exercises.createQuiz(
+      publishedCourse.id,
+      first.id,
+      quiz,
+    );
+
+    await use({ ...quiz, id, chapterId: first.id });
+  },
+
+  chapterCodeExercise: async (
+    { adminApi, publishedCourse, courseChapters },
+    use,
+  ) => {
+    const [first] = courseChapters;
+    const exercise = buildCodeExercise();
+    const { id } = await adminApi.exercises.createCodeExercise(
+      publishedCourse.id,
+      first.id,
+      exercise,
+    );
+
+    await use({ ...exercise, id, chapterId: first.id });
   },
 
   coursesToDelete: async ({ adminApi }, use) => {

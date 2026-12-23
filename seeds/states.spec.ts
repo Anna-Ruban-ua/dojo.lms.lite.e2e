@@ -68,3 +68,19 @@ test('seed: enrolled student with course chapters', async ({
   );
   await studentPage.pause();
 });
+
+test('seed: enrolled student with exercises', async ({
+  studentPage,
+  enrolledStudent: _enrolledStudent,
+  publishedCourse,
+  chapterQuiz,
+  chapterCodeExercise,
+}) => {
+  await studentPage.goto(
+    `/learn/${publishedCourse.id}/${chapterQuiz.chapterId}`,
+  );
+  console.log(
+    `SEED_READY courseId=${publishedCourse.id} quiz="${chapterQuiz.title}" answer=${chapterQuiz.options[chapterQuiz.answer]} code="${chapterCodeExercise.title}"`,
+  );
+  await studentPage.pause();
+});
