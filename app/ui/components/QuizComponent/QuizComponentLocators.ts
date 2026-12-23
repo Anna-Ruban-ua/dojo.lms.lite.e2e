@@ -7,9 +7,7 @@ export const QuizMessage = {
 } as const;
 
 export class QuizComponentLocators extends BaseComponent {
-  readonly title: Locator = this.root.getByRole('heading', { level: 3 });
   readonly doneBadge: Locator = this.root.getByText('✓ Виконано');
-  readonly options: Locator = this.root.getByRole('radio');
   readonly checkButton: Locator = this.root.getByRole('button', {
     name: 'Перевірити відповідь',
   });
