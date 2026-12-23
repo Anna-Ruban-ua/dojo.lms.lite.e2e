@@ -1,5 +1,5 @@
 import { test } from '@fixtures';
-import { adminUser, studentUser } from '@data';
+import { adminUser, correctOption, studentUser } from '@data';
 
 test.describe('admin', () => {
   test.use({ userToLogin: adminUser, courseOptions: { published: false } });
@@ -80,7 +80,7 @@ test('seed: enrolled student with exercises', async ({
     `/learn/${publishedCourse.id}/${chapterQuiz.chapterId}`,
   );
   console.log(
-    `SEED_READY courseId=${publishedCourse.id} quiz="${chapterQuiz.title}" answer=${chapterQuiz.options[chapterQuiz.answer]} code="${chapterCodeExercise.title}"`,
+    `SEED_READY courseId=${publishedCourse.id} quiz="${chapterQuiz.title}" answer=${correctOption(chapterQuiz)} code="${chapterCodeExercise.title}"`,
   );
   await studentPage.pause();
 });
