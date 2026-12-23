@@ -15,7 +15,7 @@ export class ChapterController {
       { data: chapter },
     );
 
-    expect(response.status(), 'chapter was not created').toBe(201);
+    expect(response.status(), 'chapter should be created').toBe(201);
 
     return response.json();
   }
@@ -26,7 +26,7 @@ export class ChapterController {
       { data: chapter },
     );
 
-    expect(response.status(), 'chapter was not updated').toBe(200);
+    expect(response.status(), 'chapter should be updated').toBe(200);
   }
 
   async deleteChapter(courseId: string, chapterId: string) {
@@ -34,7 +34,7 @@ export class ChapterController {
       `/api/courses/${courseId}/chapters/${chapterId}`,
     );
 
-    expect(response.status(), 'chapter was not deleted').toBe(200);
+    expect(response.status(), 'chapter should be deleted').toBe(200);
   }
 
   async reorderChapters(courseId: string, ids: string[]) {
@@ -43,6 +43,6 @@ export class ChapterController {
       { data: { ids } },
     );
 
-    expect(response.status(), 'chapters were not reordered').toBe(200);
+    expect(response.status(), 'chapters should be reordered').toBe(200);
   }
 }
