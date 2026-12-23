@@ -25,14 +25,20 @@ type ApiFixtures = {
   };
 };
 
+type CourseChapter = Chapter & { id: string };
+type ThreeOf<T> = [T, T, T];
+type ChapterOptions = Partial<
+  Record<'first' | 'second' | 'third', Partial<Chapter>>
+>;
+
 type TestFixtures = {
   usersToDelete: string[];
   coursesToDelete: string[];
   student: UserData;
   courseOptions: Partial<Course>;
   publishedCourse: Course & { id: string };
-  chapterOptions: Partial<Chapter>[];
-  courseChapters: (Chapter & { id: string })[];
+  chapterOptions: ChapterOptions;
+  courseChapters: ThreeOf<CourseChapter>;
   enrolledStudent: UserData;
 };
 
@@ -92,23 +98,25 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
     await use(student);
   },
 
-  chapterOptions: [[{}, {}, {}], { option: true }],
+  chapterOptions: [{}, { option: true }],
 
   courseChapters: async (
     { adminApi, publishedCourse, chapterOptions },
     use,
   ) => {
-    const chapters: (Chapter & { id: string })[] = [];
-    for (const options of chapterOptions) {
+    const create = async (
+      options: Partial<Chapter> = {},
+    ): Promise<CourseChapter> => {
       const chapter = buildChapter(options);
       const { id } = await adminApi.chapters.createChapter(
         publishedCourse.id,
         chapter,
       );
-      chapters.push({ ...chapter, id });
-    }
+      return { ...chapter, id };
+    };
+    const { first, second, third } = chapterOptions;
 
-    await use(chapters);
+    await use([await create(first), await create(second), await create(third)]);
   },
 
   coursesToDelete: async ({ adminApi }, use) => {
