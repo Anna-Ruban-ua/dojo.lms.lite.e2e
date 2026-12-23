@@ -1,5 +1,10 @@
 import { test as base } from '@playwright/test';
-import { AuthController, CourseController, UserController } from '@api';
+import {
+  AuthController,
+  ChapterController,
+  CourseController,
+  UserController,
+} from '@api';
 import {
   adminUser,
   buildCourse,
@@ -14,6 +19,7 @@ type ApiFixtures = {
     auth: AuthController;
     users: UserController;
     courses: CourseController;
+    chapters: ChapterController;
   };
 };
 
@@ -39,6 +45,7 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
         auth,
         users: new UserController(context),
         courses: new CourseController(context),
+        chapters: new ChapterController(context),
       });
       await context.dispose();
     },
