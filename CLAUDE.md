@@ -1,0 +1,51 @@
+# dojo.lms.lite.e2e
+
+E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is tested from the outside; LMS code is never changed here.
+
+## Running
+
+- The LMS lives next door in `../dojo.lms.lite`. Before the first run it needs `npm ci && npm run build`.
+- `webServer` in `playwright.config.ts` starts the LMS via `scripts/e2e-server.mjs` or reuses one that is already running.
+- Env: `.env` based on `.env.example`, validated in `app/config/env.ts`. In CI the values come from repository `vars` and `secrets`.
+- Commands: `npm test`, `npm run lint`, `npm run typecheck`, `npm run report`.
+- CI: `.github/workflows/playwright.yml`.
+
+## Layers
+
+- `app/ui/pages`: page objects. Each page is a folder with `XPage.ts` (actions and `expect*`) and `XPageLocators.ts` (locators). Pages extend `BasePage.ts` and `BaseLocator.ts`.
+- `app/ui/components`: parts of pages (header, card, form), split into actions and locators the same way. They extend `BaseComponent.ts` and take `root: Locator`.
+- `app/ui/modals`: native dialogs (`ConfirmDialog`).
+- `app/api`: controllers for HTTP requests to the LMS, used for preconditions and cleanup, not for assertions.
+- `tests/fixtures`:
+  - `pagesFixtures`: page objects;
+  - `apiFixtures`: admin API, plus test users and courses with cleanup;
+  - `authFixtures`: login via `storageState`, `userRequest`.
+
+  All three are merged in `index.ts` with `mergeTests`.
+
+- `tests/data`: shared builders and data (`users`, `courses`).
+- `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
+- Import aliases (`@pages`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`.
+
+## Non-obvious LMS behavior
+
+- Every non-GET request must carry an `Origin` header equal to the app URL, or the LMS rejects it. API contexts set it in `extraHTTPHeaders`.
+- Sign-in and sign-up are rate-limited:
+  - the number of attempts per email is limited, so each test creates its own user;
+  - the server hashes at most two passwords at a time and answers 429 to the rest, so `workers` is limited.
+- Each `e2e-server` run starts with a fresh DB that holds only seed data. Tests clean up their own data through fixtures.
+- Deleting a course asks for confirmation through a native `confirm`. Register the handler before the click (`ConfirmDialog`).
+- API errors come back as `{ error: message }`.
+- The session is an httpOnly cookie. Saved states live in `.auth/` and are not committed.
+
+## Code
+
+- No comments in code or config. Explanations go in the PR.
+
+## Git
+
+- Branches: `<type>/<short-kebab-description>`, where `type` is one of `feat`, `fix`, `test`, `chore`, `ci`, `docs`, `refactor`. One branch per slice, merged into `main` through a PR.
+- Commits: conventional commits in English, imperative mood (`test: cover catalog search`). Split commits by meaning, not by file.
+- No AI attribution: no `Co-Authored-By: Claude` trailer and no "Generated with Claude Code" line in commits or PRs.
+- Never push to `main`, never `--force`, never merge a PR. Commit and push only when asked.
+- Never commit private files: `PLAN.md`, `HANDOFF.md`, `.claude/course-notes/`, `.claude/skills/coursework-mentor/`, `.env`, `.auth/`.
