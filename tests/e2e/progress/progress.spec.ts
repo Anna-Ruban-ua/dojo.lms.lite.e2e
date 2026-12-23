@@ -3,35 +3,39 @@ import { buildHomeworkAnswer, sumSolution } from '@data';
 import { ChapterPage, DashboardPage } from '@pages';
 
 test.describe('Course progress', { tag: '@progress' }, () => {
-  test(
-    '[E2E-1001] Reading all chapters without exercises and homework keeps the course in progress',
-    { tag: '@student' },
-    async ({
-      studentPage,
-      enrolledStudent: _enrolledStudent,
-      publishedCourse,
-      courseChapters,
-      chapterQuiz: _chapterQuiz,
-    }) => {
-      const chapterPage = new ChapterPage(studentPage);
-      const dashboardPage = new DashboardPage(studentPage);
+  test.describe('chapter blocked only by an exercise', () => {
+    test.use({ chapterOptions: { first: { homework: '' } } });
 
-      await test.step('mark every chapter as read', async () => {
-        for (const chapter of courseChapters) {
-          await chapterPage.openChapter(publishedCourse.id, chapter.id);
-          await chapterPage.markAsRead();
-          await expect(chapterPage.locators.readMessage).toBeVisible();
-        }
-      });
+    test(
+      '[E2E-1001] Reading all chapters without exercises and homework keeps the course in progress',
+      { tag: '@student' },
+      async ({
+        studentPage,
+        enrolledStudent: _enrolledStudent,
+        publishedCourse,
+        courseChapters,
+        chapterQuiz: _chapterQuiz,
+      }) => {
+        const chapterPage = new ChapterPage(studentPage);
+        const dashboardPage = new DashboardPage(studentPage);
 
-      await test.step('dashboard shows the course in progress', async () => {
-        await dashboardPage.open();
-        await dashboardPage
-          .courseCard(publishedCourse.title)
-          .expectProgress({ completed: 0, total: courseChapters.length });
-      });
-    },
-  );
+        await test.step('mark every chapter as read', async () => {
+          for (const chapter of courseChapters) {
+            await chapterPage.openChapter(publishedCourse.id, chapter.id);
+            await chapterPage.markAsRead();
+            await expect(chapterPage.locators.readMessage).toBeVisible();
+          }
+        });
+
+        await test.step('dashboard shows the course in progress', async () => {
+          await dashboardPage.open();
+          await dashboardPage
+            .courseCard(publishedCourse.title)
+            .expectProgress({ completed: 0, total: courseChapters.length });
+        });
+      },
+    );
+  });
 
   test(
     '[E2E-1002] Course is completed when every chapter is read, solved and accepted',
