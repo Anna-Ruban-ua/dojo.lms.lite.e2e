@@ -7,7 +7,7 @@ paths:
 
 ## Naming and tags
 
-- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, `05` chapters, `06` access, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
+- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, `05` chapters, `06` access, `07` quiz, `08` code exercises, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
 - `describe` carries the area tag (`@auth`, `@roles`, `@courses`); each test carries the role it runs as (`@guest`, `@student`, `@admin`) or the flow (`@sign-up`, `@sign-in`); `@api` when it checks only HTTP.
 - A spec lives in `tests/e2e/<area>/<flow>.spec.ts`. DDT rows live next to it in `<flow>.data.ts` and carry `testId`, so the generated title keeps its ID: `` `[${row.testId}] …` ``.
 
@@ -25,6 +25,7 @@ paths:
 ## Assertions
 
 - Web-first assertions on locators from page objects; no locators in the spec.
+- No UI text literals in the spec: expected messages and fixed labels come from constants next to their page object or component (`QuizMessage.correct`, `LessonTab.exercises`). Expected texts in DDT rows of `*.data.ts` are the exception.
 - Network check: register `page.waitForResponse` before the action, match `new URL(res.url()).pathname` and the method, then assert the status with a message (`'sign-up API should return 201'`).
 - A check repeated in several tests is an `expect*` method of the page object.
 - A test ends with an assertion, not an action.
