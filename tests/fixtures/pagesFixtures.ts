@@ -7,6 +7,7 @@ import {
   DashboardPage,
   AdminCoursesPage,
   AdminCoursePage,
+  ChapterPage,
 } from '@pages';
 
 type PagesFixtures = {
@@ -17,6 +18,7 @@ type PagesFixtures = {
   dashboardPage: DashboardPage;
   adminCoursesPage: AdminCoursesPage;
   adminCoursePage: AdminCoursePage;
+  chapterPage: ChapterPage;
 };
 
 export const test = base.extend<PagesFixtures>({
@@ -46,5 +48,9 @@ export const test = base.extend<PagesFixtures>({
 
   adminCoursePage: async ({ page }, use) => {
     await use(new AdminCoursePage(page));
+  },
+
+  chapterPage: async ({ page }, use) => {
+    await use(new ChapterPage(page));
   },
 });
