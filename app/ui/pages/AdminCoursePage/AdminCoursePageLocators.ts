@@ -20,7 +20,9 @@ export class AdminCoursePageLocators extends BaseLocator {
   });
   readonly studentEmailInput: Locator =
     this.studentForm.getByLabel('Email студента');
-  readonly addStudentButton: Locator = this.studentForm.getByRole('button');
+  readonly addStudentButton: Locator = this.studentForm.getByRole('button', {
+    name: 'Додати учасника',
+  });
   readonly studentFormSuccess: Locator = this.studentForm.getByRole('status');
   readonly studentFormError: Locator = this.studentForm.getByRole('alert');
   readonly participantsHeader: Locator = this.page.getByRole('heading', {
@@ -36,5 +38,10 @@ export class AdminCoursePageLocators extends BaseLocator {
   readonly studentRowByEmail = (email: string): Locator =>
     this.page.getByRole('listitem').filter({
       has: this.page.getByText(email.toLowerCase(), { exact: true }),
+    });
+
+  readonly revokeButton = (email: string): Locator =>
+    this.studentRowByEmail(email).getByRole('button', {
+      name: 'Відкликати доступ',
     });
 }

@@ -48,10 +48,7 @@ export class AdminCoursePage extends BasePage {
 
   async revokeStudent(email: string): Promise<string> {
     const dialogMessage = this.confirmDialog.acceptNext();
-    await this.locators
-      .studentRowByEmail(email)
-      .getByRole('button', { name: 'Відкликати доступ' })
-      .click();
+    await this.locators.revokeButton(email).click();
     return dialogMessage;
   }
 }
