@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 import { env } from '@config';
 
-const seedRun = Boolean(process.env.SEED);
+const seedRun = process.env.SEED === '1';
 
 export default defineConfig({
   testDir: './tests',
