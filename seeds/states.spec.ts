@@ -1,5 +1,10 @@
 import { test } from '@fixtures';
-import { adminUser, correctOption, studentUser } from '@data';
+import {
+  adminUser,
+  buildHomeworkAnswer,
+  correctOption,
+  studentUser,
+} from '@data';
 
 test.describe('admin', () => {
   test.use({ userToLogin: adminUser, courseOptions: { published: false } });
@@ -100,7 +105,7 @@ test.describe('admin with submitted homework', () => {
     await studentApi.learning.submitHomework(
       publishedCourse.id,
       first.id,
-      'My homework answer',
+      buildHomeworkAnswer(),
     );
     await adminCoursePage.openCourse(publishedCourse.id);
     console.log(
