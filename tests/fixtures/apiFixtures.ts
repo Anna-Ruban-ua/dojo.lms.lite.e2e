@@ -3,6 +3,7 @@ import {
   AuthController,
   ChapterController,
   CourseController,
+  ExerciseController,
   UserController,
 } from '@api';
 import {
@@ -22,6 +23,7 @@ type ApiFixtures = {
     users: UserController;
     courses: CourseController;
     chapters: ChapterController;
+    exercises: ExerciseController;
   };
 };
 
@@ -57,6 +59,7 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
         users: new UserController(context),
         courses: new CourseController(context),
         chapters: new ChapterController(context),
+        exercises: new ExerciseController(context),
       });
       await context.dispose();
     },
