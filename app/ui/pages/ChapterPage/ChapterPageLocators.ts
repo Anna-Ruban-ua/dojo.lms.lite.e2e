@@ -46,4 +46,9 @@ export class ChapterPageLocators extends BaseLocator {
   readonly homeworkPanel: Locator = this.page.getByRole('tabpanel', {
     name: LessonTab.homework,
   });
+
+  readonly courseFileLink = (name: string): Locator =>
+    this.page
+      .getByRole('complementary')
+      .getByRole('link', { name: `${name} ↓`, exact: true });
 }

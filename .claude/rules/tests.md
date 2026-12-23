@@ -7,7 +7,7 @@ paths:
 
 ## Naming and tags
 
-- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, `05` chapters, `06` access, `07` quiz, `08` code exercises, `09` homework, `10` progress, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
+- Every test title starts with a unique ID: `[E2E-<AAxx>] <what happens>`, where `AA` is the area (`01` sign-up, `02` sign-in, `03` roles, `04` courses, `05` chapters, `06` access, `07` quiz, `08` code exercises, `09` homework, `10` progress, `11` files, …) and `xx` the case. Before adding one, `rg "E2E-<AA>" tests` to take the next free number.
 - `describe` carries the area tag (`@auth`, `@roles`, `@courses`); each test carries the role it runs as (`@guest`, `@student`, `@admin`) or the flow (`@sign-up`, `@sign-in`); `@api` when it checks only HTTP.
 - A spec lives in `tests/e2e/<area>/<flow>.spec.ts`. DDT rows live next to it in `<flow>.data.ts` and carry `testId`, so the generated title keeps its ID: `` `[${row.testId}] …` ``.
 

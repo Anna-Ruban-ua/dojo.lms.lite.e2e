@@ -1,4 +1,4 @@
-import { expect, type Response } from '@playwright/test';
+import { type Download, expect, type Response } from '@playwright/test';
 import {
   CodeExerciseComponent,
   HomeworkComponent,
@@ -31,6 +31,12 @@ export class ChapterPage extends BasePage {
 
   async markAsRead() {
     await this.locators.markAsReadButton.click();
+  }
+
+  async downloadFile(name: string): Promise<Download> {
+    const download = this.page.waitForEvent('download');
+    await this.locators.courseFileLink(name).click();
+    return download;
   }
 
   quizByTitle(title: string): QuizComponent {
