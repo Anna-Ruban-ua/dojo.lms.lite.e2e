@@ -19,7 +19,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - `app/utils`: helpers shared by fixtures and seeds (`cachedStorageState` keeps one session per user in `.auth/`).
 - `tests/fixtures`:
   - `pagesFixtures`: page objects;
-  - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments and exercises; users and courses are deleted after the test, chapters, enrollments and exercises go with them;
+  - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments, exercises and files; users and courses are deleted after the test, the rest goes with them;
   - `authFixtures`: login via `storageState`, `userRequest`;
   - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`).
 
