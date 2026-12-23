@@ -12,9 +12,9 @@ See [references/ExamplePage.md](references/ExamplePage.md) for a complete page, 
 
 - Open the page in the state the user sees it, through a seed in `seeds/states.spec.ts`:
   1. Run `npm run seed -- -g "<seed title>"` in the background and wait for `Run "playwright-cli attach tw-<id>"` in its output.
-  2. `npx playwright cli attach tw-<id>`, then `npx playwright cli -s=tw-<id> resume` once: the output says `Pause at seeds/states.spec.ts`.
+  2. `npx playwright cli attach tw-<id>`, then `npx playwright cli -s=tw-<id> resume` once: the output says `Pause at seeds/states.spec.ts`, and the run log has `SEED_READY courseId=<id>` with the id of the course the seed created.
   3. `npx playwright cli -s=tw-<id> snapshot` gives roles and accessible names; act with `click`, `fill` and snapshot again to reach hidden states. `goto` needs an absolute URL: take the origin from `Page URL` in the CLI output.
-  4. When done, `resume` once more: the test ends, cleans up its data and closes the browser.
+  4. When done, `resume` once more: the test ends, cleans up its data and closes the browser. Never kill the run instead: its data would stay in the LMS.
 - The same page can render different elements depending on data (enrolled or not, course with or without chapters). Explore every state the new methods need and name the condition in the report.
 - No seed lands in the needed state: add one to `seeds/states.spec.ts` (title starts with `seed:`, state built through fixtures, ends with `page.pause()`). If the state needs data no fixture or controller can create yet, stop and report what is missing instead of working around it.
 - LMS seed data (demo courses) may be used to look at a page, never in tests.

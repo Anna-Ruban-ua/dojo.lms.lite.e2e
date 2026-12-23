@@ -56,6 +56,16 @@ export class CatalogPage extends BasePage {
     return new CourseCardComponent(this.locators.courseCardByTitle(title));
   }
 
+  async expectOnlyCourse(title: string): Promise<void> {
+    await expect(
+      this.locators.courseCards,
+      `catalog should show only "${title}"`,
+    ).toHaveCount(1);
+    await expect(this.courseCardByTitle(title).locators.title).toHaveText(
+      title,
+    );
+  }
+
   async expectNoCourses(): Promise<void> {
     await expect(
       this.locators.courseCards,
