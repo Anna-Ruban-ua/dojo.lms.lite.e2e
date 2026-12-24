@@ -21,12 +21,14 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
   - `pagesFixtures`: page objects;
   - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments, exercises and files; users and courses are deleted after the test, the rest goes with them;
   - `authFixtures`: login via `storageState`, `userRequest`;
-  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`).
+  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`);
+  - `consoleFixtures`: wraps `page` and collects console errors and uncaught page errors into a `console-errors` attachment. Options: `consoleErrors` (`off` / `app` / `all`), `ignoredConsoleErrors` (a `RegExp`; by default the browser's "Failed to load resource" lines for HTTP errors the tests provoke on purpose) and `failOnConsoleErrors` (from `FAIL_ON_CONSOLE_ERRORS`).
 
   All of them are merged in `index.ts` with `mergeTests`.
 
 - `tests/data`: shared types, builders and data (`users`, `courses`, `files`).
 - `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
+- `tests/api`: API-only specs (no browser), for example security checks.
 - Import aliases (`@pages`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`.
 
 ## Non-obvious LMS behavior
