@@ -6,3 +6,4 @@ export * from './ExerciseController';
 export * from './LearningController';
 export * from './ReviewController';
 export * from './AttachmentController';
+export * from './ApiError';
