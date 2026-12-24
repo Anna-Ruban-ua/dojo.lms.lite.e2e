@@ -1,5 +1,5 @@
 import { test, expect } from '@fixtures';
-import { FormMessage } from '@components';
+import { BrowserMessage } from '@components';
 import { createUniqueUser } from '@data';
 
 test.describe('Network errors', { tag: '@ux' }, () => {
@@ -13,7 +13,7 @@ test.describe('Network errors', { tag: '@ux' }, () => {
       await signInPage.login(createUniqueUser());
 
       await expect(signInPage.locators.errorMessage).toHaveText(
-        FormMessage.networkError,
+        BrowserMessage.fetchFailed,
       );
       await expect(page).toHaveURL(signInPage.url);
     },
