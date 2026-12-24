@@ -17,7 +17,10 @@ const fromApp = (message: ConsoleMessage) => {
 export const test = base.extend<ConsoleFixtures>({
   consoleErrors: ['app', { option: true }],
   failOnConsoleErrors: [env.FAIL_ON_CONSOLE_ERRORS, { option: true }],
-  ignoredConsoleErrors: [/^Failed to load resource/, { option: true }],
+  ignoredConsoleErrors: [
+    /^Failed to load resource: (the server responded with a status of 4\d\d|net::ERR_FAILED)/,
+    { option: true },
+  ],
 
   page: async (
     { page, consoleErrors, failOnConsoleErrors, ignoredConsoleErrors },
