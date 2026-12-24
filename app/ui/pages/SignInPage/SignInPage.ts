@@ -1,7 +1,6 @@
+import { type Credentials } from '../../../utils';
 import { BasePage } from '../BasePage';
 import { SignInPageLocators } from './SignInPageLocators';
-
-type Credentials = { email: string; password: string };
 
 const maxTabsToForm = 20;
 
@@ -16,16 +15,23 @@ export class SignInPage extends BasePage {
   }
 
   async loginWithKeyboard({ email, password }: Credentials) {
+    await this.focusEmailWithTab();
+    await this.page.keyboard.type(email);
+    await this.page.keyboard.press('Tab');
+    await this.page.keyboard.type(password);
+    await this.page.keyboard.press('Enter');
+  }
+
+  private async focusEmailWithTab() {
     for (let tabs = 0; tabs < maxTabsToForm; tabs++) {
       await this.page.keyboard.press('Tab');
       const focused = await this.locators.emailInput.evaluate(
         (input) => input === document.activeElement,
       );
-      if (focused) break;
+      if (focused) return;
     }
-    await this.page.keyboard.type(email);
-    await this.page.keyboard.press('Tab');
-    await this.page.keyboard.type(password);
-    await this.page.keyboard.press('Enter');
+    throw new Error(
+      `email field was not reached with ${maxTabsToForm} Tab presses`,
+    );
   }
 }
