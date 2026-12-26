@@ -1,5 +1,5 @@
 import { type Locator } from '@playwright/test';
-import { LessonTab } from '../../texts';
+import { LessonTab } from '../../components/LessonTabsComponent/LessonTabsComponentTexts';
 import { BaseLocator } from '../BaseLocator';
 
 export class ChapterPageLocators extends BaseLocator {
