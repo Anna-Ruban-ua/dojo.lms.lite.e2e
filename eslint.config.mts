@@ -88,6 +88,13 @@ export default [
                 'Take page objects from fixtures; import UI texts from @texts.',
             },
           ],
+          patterns: [
+            {
+              group: ['**/app/ui/pages/**', '**/app/ui/components/**'],
+              message:
+                'Take page objects from fixtures; import UI texts from @texts.',
+            },
+          ],
         },
       ],
     },
