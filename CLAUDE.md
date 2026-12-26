@@ -4,11 +4,9 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 
 ## Running
 
-- The LMS lives next door in `../dojo.lms.lite`. Before the first run it needs `npm ci && npm run build`.
-- `webServer` in `playwright.config.ts` starts the LMS via `scripts/e2e-server.mjs` or reuses one that is already running.
-- Env: `.env` based on `.env.example`, validated in `app/config/env.ts` (imported as `@config`). In CI the values come from repository `vars` and `secrets`.
-- CI: `.github/workflows/playwright.yml`.
-- Live exploration: `npm run seed -- -g "<seed title>"` runs one seed from `seeds/` (only with `SEED=1`; normal runs and CI never see them) and pauses in a ready state for `npx playwright cli attach`. Steps are in the `page-object` skill.
+- Setup, commands, CI and seeds: [README.md](README.md). The LMS fork must sit next door in `../dojo.lms.lite`; `webServer` starts it with a fresh DB or reuses one that is already running.
+- Env is validated in `app/config/env.ts` (`@config`). In CI the values come from repository `vars` and `secrets`.
+- Exploring a live page through a seed: steps are in the `page-object` skill.
 
 ## Layers
 
