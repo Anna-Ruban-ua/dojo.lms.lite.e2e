@@ -14,6 +14,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 
 - `app/ui/pages`: page objects. Each page is a folder with `XPage.ts` (actions and `expect*`) and `XPageLocators.ts` (locators). Pages extend `BasePage.ts` and `BaseLocator.ts`.
 - `app/ui/components`: parts of pages (header, card, form), split into actions and locators the same way. They extend `BaseComponent.ts` and take `root: Locator`.
+- `*Texts.ts` next to a page or component: UI texts tests compare with, collected in `app/ui/texts.ts` (`@texts`).
 - `app/ui/modals`: native dialogs (`ConfirmDialog`).
 - `app/api`: controllers for HTTP requests to the LMS, used for preconditions and cleanup, not for assertions.
 - `app/utils`: helpers shared by fixtures and seeds (`cachedStorageState` keeps one session per user in `.auth/`).
@@ -29,7 +30,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - `tests/data`: shared types, builders and data (`users`, `courses`, `files`).
 - `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
 - `tests/api`: API-only specs (no browser), for example security checks.
-- Import aliases (`@pages`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`.
+- Import aliases (`@pages`, `@texts`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`. Specs may not import `@pages` / `@components` (ESLint).
 
 ## Non-obvious LMS behavior
 

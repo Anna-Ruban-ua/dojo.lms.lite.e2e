@@ -13,7 +13,7 @@ paths:
 
 ## Setup
 
-- Imports: `test` and `expect` from `@fixtures`, data from `@data`.
+- Imports: `test` and `expect` from `@fixtures`, data from `@data`, UI texts from `@texts`. Specs and `*.data.ts` never import `@pages` or `@components` (ESLint `no-restricted-imports`): page objects come from fixtures.
 - Signed-in role: `test.use({ userToLogin: adminUser })` on the `describe`. UI login only in tests of login itself.
 - A test with two users, or with a student created for the test, takes its page objects from `studentPages` / `adminPages` (`studentPages: { chapterPage }`), never `new XPage(...)` in the spec. `studentPage` / `adminPage` directly only for page-level calls (`reload`, `waitForResponse`, `toHaveURL`).
 - A fixture the test needs only for its side effect is requested with an underscore name (`enrolledStudent: _enrolledStudent`), never through a dummy assertion.
@@ -25,7 +25,7 @@ paths:
 ## Assertions
 
 - Web-first assertions on locators from page objects; no locators in the spec.
-- No UI text literals in the spec: expected messages and fixed labels come from constants next to their page object or component (`QuizMessage.correct`, `LessonTab.exercises`). Expected texts in DDT rows of `*.data.ts` are the exception.
+- No UI text literals in the spec: expected messages and fixed labels come from `@texts` (`QuizMessage.correct`, `LessonTab.exercises`). Expected texts in DDT rows of `*.data.ts` are the exception.
 - Network check: register `page.waitForResponse` before the action, match `new URL(res.url()).pathname` and the method, then assert the status with a message (`'sign-up API should return 201'`).
 - A check repeated in several tests is an `expect*` method of the page object.
 - A test ends with an assertion, not an action.

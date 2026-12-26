@@ -58,7 +58,7 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
 - A method that returns a component for a dynamic locator returns a new component: `courseCardByTitle(title): CourseCardComponent`.
 - Native dialogs go through `ConfirmDialog` from `app/ui/modals`; start `acceptNext()` before the click that opens the dialog.
 - `expect*` methods only for a check that is repeated in several tests: `async expectX(): Promise<void>`, web-first assertions only, with a custom message on count checks. The name must start with `expect` (ESLint counts it as an assertion).
-- Texts a test compares with (messages, fixed labels it passes to a method) are an exported `as const` object in the locators file, re-exported from the page or component file, with a type from its values when a method takes them:
+- Texts a test compares with (messages, fixed labels it passes to a method) are an exported `as const` object in `<Name>Texts.ts` next to the page or component, with a type from its values when a method takes them. The locators and page files import from it; specs import it through `@texts` (`app/ui/texts.ts`, add an `export *` line there):
   ```ts
   export const QuizMessage = {
     correct: '✓ Правильно!',
@@ -67,7 +67,8 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
   export const LessonTab = { notes: 'Конспект', exercises: 'Вправи' } as const;
   export type LessonTab = (typeof LessonTab)[keyof typeof LessonTab];
   ```
-- A text shared by every form of the LMS (the "Збережено" of `RemoteForm`) lives once in `app/ui/components/FormMessage.ts`, not in each locators file.
+- A text shared by every form of the LMS (the "Збережено" of `RemoteForm`) lives once in `app/ui/components/FormTexts.ts`, not in each texts file.
+- The `*Locators.ts` file holds only locators.
 
 ## 5. Component
 

@@ -33,7 +33,7 @@ paths:
 
 ## Imports
 
-- Outside `app/`: aliases from `tsconfig.json` (`@pages`, `@components`, `@api`, `@data`, `@fixtures`, `@config`).
+- Outside `app/`: aliases from `tsconfig.json` (`@pages`, `@components`, `@texts`, `@api`, `@data`, `@fixtures`, `@config`).
 - Inside `app/ui`: relative imports, to avoid barrel cycles.
 
 ## Code
