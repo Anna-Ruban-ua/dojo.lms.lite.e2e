@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@fixtures';
 import { adminUser, buildTextFile } from '@data';
-import { ChapterPage } from '@pages';
 import { invalidUploadRows } from './files.data';
 
 test.describe('Course files', { tag: '@files' }, () => {
@@ -58,7 +57,7 @@ test.describe('Course files', { tag: '@files' }, () => {
     { tag: '@student' },
     async (
       {
-        studentPage,
+        studentPages: { chapterPage },
         enrolledStudent: _enrolledStudent,
         publishedCourse,
         courseChapters,
@@ -66,7 +65,6 @@ test.describe('Course files', { tag: '@files' }, () => {
       },
       testInfo,
     ) => {
-      const chapterPage = new ChapterPage(studentPage);
       const [first] = courseChapters;
       await chapterPage.openChapter(publishedCourse.id, first.id);
 

@@ -1,6 +1,5 @@
 import { test, expect } from '@fixtures';
 import { LessonTab } from '@components';
-import { ChapterPage } from '@pages';
 import {
   codeSolutionRows,
   runnerTimeout,
@@ -15,12 +14,12 @@ test.describe('Code exercise', { tag: '@exercises' }, () => {
       `[${row.testId}] JavaScript exercise: ${row.title}`,
       { tag: '@student' },
       async ({
+        studentPages: { chapterPage },
         studentPage,
         enrolledStudent: _enrolledStudent,
         publishedCourse,
         chapterCodeExercise,
       }) => {
-        const chapterPage = new ChapterPage(studentPage);
         const exercise = chapterPage.codeExerciseByTitle(
           chapterCodeExercise.title,
         );
