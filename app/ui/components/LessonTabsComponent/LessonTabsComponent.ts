@@ -1,10 +1,6 @@
 import { BaseComponent } from '../BaseComponent';
-import {
-  type LessonTab,
-  LessonTabsComponentLocators,
-} from './LessonTabsComponentLocators';
-
-export { LessonTab } from './LessonTabsComponentLocators';
+import { type LessonTab } from './LessonTabsComponentTexts';
+import { LessonTabsComponentLocators } from './LessonTabsComponentLocators';
 
 export class LessonTabsComponent extends BaseComponent {
   readonly locators = new LessonTabsComponentLocators(this.root);

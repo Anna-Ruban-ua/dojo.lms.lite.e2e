@@ -1,11 +1,6 @@
 import { BaseComponent } from '../BaseComponent';
 import { HomeworkComponentLocators } from './HomeworkComponentLocators';
 
-export {
-  HomeworkMessage,
-  HomeworkStatusLabel,
-} from './HomeworkComponentLocators';
-
 export class HomeworkComponent extends BaseComponent {
   readonly locators = new HomeworkComponentLocators(this.root);
 

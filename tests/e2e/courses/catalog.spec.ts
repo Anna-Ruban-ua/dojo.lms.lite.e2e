@@ -88,24 +88,40 @@ test.describe('Catalog', { tag: '@courses' }, () => {
     );
 
     test(
-      '[E2E-0406] Reset clears search and category filters',
+      '[E2E-0406] Reset shows the full catalog again',
+      { tag: '@guest' },
+      async ({ page, catalogPage, publishedCourse }) => {
+        await catalogPage.open();
+        await catalogPage.filterByCategory(publishedCourse.category);
+        await catalogPage.expectOnlyCourse(publishedCourse.title);
+
+        await catalogPage.reset();
+
+        await expect(page).toHaveURL(catalogPage.url);
+        await expect(
+          catalogPage.courseCardByTitle(publishedCourse.title).locators.title,
+        ).toBeVisible();
+      },
+    );
+
+    test(
+      '[E2E-0407] Reset also clears the category filter',
       {
         tag: '@guest',
         annotation: {
           type: 'known defect',
           description:
-            'After «Скинути» the course list is reset, but the category select still shows the previous category until the page is reloaded',
+            'After «Скинути» the course list is reset, but the search box and the category select keep their old values until a reload, so pressing «Знайти» applies the old filter again',
         },
       },
-      async ({ catalogPage, publishedCourse }) => {
+      async ({ page, catalogPage, publishedCourse }) => {
         test.fail();
 
         await catalogPage.open();
         await catalogPage.filterByCategory(publishedCourse.category);
         await catalogPage.reset();
+        await expect(page).toHaveURL(catalogPage.url);
 
-        await expect(catalogPage.locators.courseCards).not.toHaveCount(1);
-        await expect(catalogPage.locators.searchInput).toHaveValue('');
         await expect(catalogPage.locators.categorySelect).toHaveValue('');
       },
     );

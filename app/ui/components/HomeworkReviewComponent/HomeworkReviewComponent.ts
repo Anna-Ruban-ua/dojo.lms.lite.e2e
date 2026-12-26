@@ -2,8 +2,6 @@ import { type HomeworkReview } from '@data';
 import { BaseComponent } from '../BaseComponent';
 import { HomeworkReviewComponentLocators } from './HomeworkReviewComponentLocators';
 
-export { ReviewMessage } from './HomeworkReviewComponentLocators';
-
 export class HomeworkReviewComponent extends BaseComponent {
   readonly locators = new HomeworkReviewComponentLocators(this.root);
 

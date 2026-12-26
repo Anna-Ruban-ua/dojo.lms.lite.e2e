@@ -29,11 +29,11 @@ paths:
 
 ## Data
 
-- `tests/data/*.ts` exports types and builders (`buildX(overrides?)`, `createUniqueUser`) that return unique values with faker; no fixed IDs.
+- `tests/data/*.ts` exports types and builders (`buildX(overrides?)`, `buildUser`) that return unique values with faker; no fixed IDs.
 
 ## Imports
 
-- Outside `app/`: aliases from `tsconfig.json` (`@pages`, `@components`, `@api`, `@data`, `@fixtures`, `@config`).
+- Outside `app/`: aliases from `tsconfig.json` (`@pages`, `@components`, `@texts`, `@api`, `@data`, `@fixtures`, `@config`).
 - Inside `app/ui`: relative imports, to avoid barrel cycles.
 
 ## Code

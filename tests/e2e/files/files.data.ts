@@ -1,10 +1,10 @@
+import { AttachmentMessage } from '@texts';
 import {
   buildFileOfSize,
   buildTextFile,
   type FileData,
   maxFileSize,
 } from '@data';
-import { AttachmentMessage } from '@pages';
 
 type InvalidUploadRow = {
   testId: string;

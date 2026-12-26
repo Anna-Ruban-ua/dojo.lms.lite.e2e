@@ -20,9 +20,9 @@ See [references/ExamplePage.md](references/ExamplePage.md) for a complete page, 
 - LMS seed data (demo courses) may be used to look at a page, never in tests.
 - The LMS source (`../dojo.lms.lite`) is the fallback for states that are hard to reach; search it with `rg`, not `grep -r` (blocked by the secrets hook).
 - Never guess a label or button text. UI strings are Ukrainian and must match exactly.
-- If the page has a block that repeats or appears on several pages (card, form, header), make it a component, not page locators.
+- Make a block a component when it is reused: it repeats on a page (cards, exercises, submissions) or appears on several pages (header, course form). A separate region of a large page with its own root may also be a component (`LessonTabsComponent`, `HomeworkComponent` in `ChapterPage`). A form that exists only on one small page stays in that page (`AdminChapterPage`).
 
-## 2. Page = folder with two classes
+## 2. Page = folder with two classes (plus an optional texts file)
 
 `app/ui/pages/<Name>Page/`:
 
@@ -58,7 +58,7 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
 - A method that returns a component for a dynamic locator returns a new component: `courseCardByTitle(title): CourseCardComponent`.
 - Native dialogs go through `ConfirmDialog` from `app/ui/modals`; start `acceptNext()` before the click that opens the dialog.
 - `expect*` methods only for a check that is repeated in several tests: `async expectX(): Promise<void>`, web-first assertions only, with a custom message on count checks. The name must start with `expect` (ESLint counts it as an assertion).
-- Texts a test compares with (messages, fixed labels it passes to a method) are an exported `as const` object in the locators file, re-exported from the page or component file, with a type from its values when a method takes them:
+- Texts a test compares with (messages, fixed labels it passes to a method) are an exported `as const` object in `<Name>Texts.ts` next to the page or component, with a type from its values when a method takes them. The locators and page files import from it; specs import it through `@texts` (`app/ui/texts.ts`, add an `export *` line there):
   ```ts
   export const QuizMessage = {
     correct: '✓ Правильно!',
@@ -67,7 +67,8 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
   export const LessonTab = { notes: 'Конспект', exercises: 'Вправи' } as const;
   export type LessonTab = (typeof LessonTab)[keyof typeof LessonTab];
   ```
-- A text shared by every form of the LMS (the "Збережено" of `RemoteForm`) lives once in `app/ui/components/FormMessage.ts`, not in each locators file.
+- A text shared by every form of the LMS (the "Збережено" of `RemoteForm`) lives once in `app/ui/components/FormTexts.ts`, not in each texts file.
+- The `*Locators.ts` file holds only locators.
 
 ## 5. Component
 
@@ -82,7 +83,8 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
 1. Export the page from `app/ui/pages/index.ts`: `export { <Name>Page } from './<Name>Page/<Name>Page';`
 2. Add a fixture in `tests/fixtures/pagesFixtures.ts`: type field `<name>Page: <Name>Page;` and
    `<name>Page: async ({ page }, use) => { await use(new <Name>Page(page)); },`
-3. Import in code through aliases: `@pages`, `@data`; inside `app/ui` use relative imports.
+3. If a student or two-user test needs the page, also add it to `studentPages` or `adminPages` in `tests/fixtures/rolePagesFixtures.ts`: specs never call `new <Name>Page(...)`.
+4. Import in code through aliases: `@pages`, `@data`; inside `app/ui` use relative imports. Specs import texts from `@texts`, never `@pages` / `@components`.
 
 ## 7. Done when
 

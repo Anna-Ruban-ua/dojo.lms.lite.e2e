@@ -14,14 +14,15 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 
 - `app/ui/pages`: page objects. Each page is a folder with `XPage.ts` (actions and `expect*`) and `XPageLocators.ts` (locators). Pages extend `BasePage.ts` and `BaseLocator.ts`.
 - `app/ui/components`: parts of pages (header, card, form), split into actions and locators the same way. They extend `BaseComponent.ts` and take `root: Locator`.
+- `*Texts.ts` next to a page or component: UI texts tests compare with, collected in `app/ui/texts.ts` (`@texts`).
 - `app/ui/modals`: native dialogs (`ConfirmDialog`).
 - `app/api`: controllers for HTTP requests to the LMS, used for preconditions and cleanup, not for assertions.
-- `app/utils`: helpers shared by fixtures and seeds (`cachedStorageState` keeps one session per user in `.auth/`).
+- `app/utils`: helpers that know nothing about the LMS pages (`cachedStorageState` keeps one session per user in `.auth/`; `uniqueSuffix` makes test data unique).
 - `tests/fixtures`:
   - `pagesFixtures`: page objects;
   - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments, exercises and files; users and courses are deleted after the test, the rest goes with them;
   - `authFixtures`: login via `storageState`, `userRequest`;
-  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`);
+  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users, with their page objects in `adminPages` / `studentPages`; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`);
   - `consoleFixtures`: wraps `page` and collects console errors and uncaught page errors into a `console-errors` attachment. Options: `consoleErrors` (`off` / `app` / `all`), `ignoredConsoleErrors` (a `RegExp`; by default the browser's "Failed to load resource" lines for 4xx and aborted requests, which negative tests provoke on purpose; 5xx stays reported) and `failOnConsoleErrors` (from `FAIL_ON_CONSOLE_ERRORS`). Only the default `page` is watched, not `adminPage` / `studentPage`; uncaught page errors are always reported, without the `app` and `ignoredConsoleErrors` filters.
 
   All of them are merged in `index.ts` with `mergeTests`.
@@ -29,7 +30,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - `tests/data`: shared types, builders and data (`users`, `courses`, `files`).
 - `tests/e2e/<area>`: `*.spec.ts`, with a `*.data.ts` next to it for DDT rows.
 - `tests/api`: API-only specs (no browser), for example security checks.
-- Import aliases (`@pages`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`.
+- Import aliases (`@pages`, `@texts`, `@api`, `@fixtures`, `@data`, …) are defined in `tsconfig.json`. Specs may not import `@pages` / `@components` (ESLint).
 
 ## Non-obvious LMS behavior
 
@@ -40,7 +41,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - Each `e2e-server` run starts with a fresh DB that holds only seed data. Tests clean up their own data through fixtures.
 - Deleting a course asks for confirmation through a native `confirm`. Register the handler before the click (`ConfirmDialog`).
 - API errors come back as `{ error: message }`.
-- Emails are stored and shown in lowercase; `createUniqueUser` emails contain uppercase letters, so compare a shown email with `email.toLowerCase()`.
+- Emails are stored and shown in lowercase; `buildUser` emails contain uppercase letters, so compare a shown email with `email.toLowerCase()`.
 - The "Перейти до навчання" link appears only for an enrolled user in a course with at least one chapter; without chapters the page says "Ви записані на курс."
 - A lesson shows the "Відео", "ДЗ" and "Вправи" tabs only when the chapter has a video, homework or exercises. A reload opens "Конспект" again.
 - JavaScript exercises run in the browser. A run that ends in an error (syntax, no `solve`, the 5-second limit) is not sent to the server, so it is not saved. The server trusts the `passed` flag the browser sends.

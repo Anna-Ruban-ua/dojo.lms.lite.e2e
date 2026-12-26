@@ -12,14 +12,4 @@ export class ConfirmDialog {
       });
     });
   }
-
-  dismissNext(): Promise<string> {
-    return new Promise((resolve) => {
-      this.page.once('dialog', async (dialog) => {
-        const message = dialog.message();
-        await dialog.dismiss();
-        resolve(message);
-      });
-    });
-  }
 }

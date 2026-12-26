@@ -38,12 +38,6 @@ export class CourseController {
     );
   }
 
-  async enroll(courseId: string) {
-    const response = await this.request.post(`/api/courses/${courseId}/enroll`);
-
-    expect(response.status(), 'user should be enrolled').toBe(200);
-  }
-
   async addStudent(courseId: string, email: string) {
     const response = await this.request.post(
       `/api/courses/${courseId}/students`,

@@ -11,7 +11,7 @@ test.describe('Network errors', { tag: '@ux' }, () => {
       await signInPage.login(student);
 
       await expect(signInPage.locators.errorMessage).toBeVisible();
-      await expect(page).toHaveURL(signInPage.url);
+      await signInPage.expectOpened();
     },
   );
 });

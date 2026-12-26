@@ -4,8 +4,6 @@ import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
 import { AdminCoursePageLocators } from './AdminCoursePageLocators';
 
-export { AttachmentMessage } from './AdminCoursePageLocators';
-
 export class AdminCoursePage extends BasePage {
   readonly url = '/admin/courses';
   readonly locators: AdminCoursePageLocators = new AdminCoursePageLocators(
@@ -25,12 +23,6 @@ export class AdminCoursePage extends BasePage {
 
   async deleteCourse(): Promise<string> {
     const dialogMessage = this.confirmDialog.acceptNext();
-    await this.locators.deleteButton.click();
-    return dialogMessage;
-  }
-
-  async cancelDeleteCourse(): Promise<string> {
-    const dialogMessage = this.confirmDialog.dismissNext();
     await this.locators.deleteButton.click();
     return dialogMessage;
   }

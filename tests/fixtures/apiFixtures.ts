@@ -15,7 +15,7 @@ import {
   buildCourse,
   buildQuiz,
   buildTextFile,
-  createUniqueUser,
+  buildUser,
   type Chapter,
   type CodeExercise,
   type Course,
@@ -87,7 +87,7 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
       baseURL: env.BASE_URL,
       extraHTTPHeaders: { Origin: env.BASE_URL },
     });
-    const user = createUniqueUser();
+    const user = buildUser();
     const { user: created } = await new AuthController(context).signUp(user);
 
     await context.dispose();

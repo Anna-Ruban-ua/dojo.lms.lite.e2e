@@ -1,19 +1,18 @@
 import { test, expect } from '@fixtures';
-import { LessonTab, QuizMessage } from '@components';
+import { LessonTab, QuizMessage } from '@texts';
 import { correctOption, wrongOption } from '@data';
-import { ChapterPage } from '@pages';
 
 test.describe('Quiz', { tag: '@exercises' }, () => {
   test(
     '[E2E-0701] Quiz is solved after a wrong answer and stays solved after reload',
     { tag: '@student' },
     async ({
+      studentPages: { chapterPage },
       studentPage,
       enrolledStudent: _enrolledStudent,
       publishedCourse,
       chapterQuiz,
     }) => {
-      const chapterPage = new ChapterPage(studentPage);
       const quiz = chapterPage.quizByTitle(chapterQuiz.title);
       const correct = correctOption(chapterQuiz);
 
@@ -51,12 +50,12 @@ test.describe('Quiz', { tag: '@exercises' }, () => {
     '[E2E-0702] Quiz attempt API returns whether the answer passed',
     { tag: '@student' },
     async ({
+      studentPages: { chapterPage },
       studentPage,
       enrolledStudent: _enrolledStudent,
       publishedCourse,
       chapterQuiz,
     }) => {
-      const chapterPage = new ChapterPage(studentPage);
       const quiz = chapterPage.quizByTitle(chapterQuiz.title);
       const attemptPath = `/api/courses/${publishedCourse.id}/chapters/${chapterQuiz.chapterId}/exercises/${chapterQuiz.id}/attempt`;
       const waitForAttempt = () =>

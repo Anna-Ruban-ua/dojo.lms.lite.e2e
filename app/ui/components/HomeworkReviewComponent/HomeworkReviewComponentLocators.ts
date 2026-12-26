@@ -1,10 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
 
-export const ReviewMessage = {
-  feedbackRequired: 'Поясніть, що потрібно доопрацювати',
-} as const;
-
 export class HomeworkReviewComponentLocators extends BaseComponent {
   readonly summary: Locator = this.root.locator('summary');
   readonly decisionSelect: Locator = this.root.getByLabel('Рішення');

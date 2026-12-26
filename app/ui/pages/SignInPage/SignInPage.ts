@@ -1,3 +1,4 @@
+import { expect } from '@playwright/test';
 import { type Credentials } from '../../../utils';
 import { BasePage } from '../BasePage';
 import { SignInPageLocators } from './SignInPageLocators';
@@ -20,6 +21,11 @@ export class SignInPage extends BasePage {
     await this.page.keyboard.press('Tab');
     await this.page.keyboard.type(password);
     await this.page.keyboard.press('Enter');
+  }
+
+  async expectOpened(): Promise<void> {
+    await expect(this.page).toHaveURL(this.url);
+    await expect(this.locators.signInHeader).toBeVisible();
   }
 
   private async focusEmailWithTab() {

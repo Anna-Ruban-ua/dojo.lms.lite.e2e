@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { uniqueSuffix } from '@utils';
 
 export type Course = {
   title: string;
@@ -42,11 +43,9 @@ export type HomeworkReview = {
 export type Quiz = Exercise & { kind: 'QUIZ' };
 export type CodeExercise = Exercise & { kind: 'CODE' };
 
-const suffix = () => `${Date.now()}${faker.string.alphanumeric(4)}`;
-
 export const buildCourse = (overrides?: Partial<Course>): Course => {
   return {
-    title: faker.book.title() + `-${suffix()}`,
+    title: faker.book.title() + `-${uniqueSuffix()}`,
     description: faker.lorem.paragraph(),
     category: faker.book.genre(),
     published: true,
@@ -56,7 +55,7 @@ export const buildCourse = (overrides?: Partial<Course>): Course => {
 
 export const buildChapter = (overrides?: Partial<Chapter>): Chapter => {
   return {
-    title: faker.book.title() + `-${suffix()}`,
+    title: faker.book.title() + `-${uniqueSuffix()}`,
     notes: faker.lorem.sentence(),
     video_url: faker.internet.url(),
     homework: faker.lorem.sentence(),
@@ -70,7 +69,7 @@ export const buildQuiz = (
 ): Quiz => {
   const options = faker.helpers.uniqueArray(() => faker.word.noun(), 4);
   return {
-    title: faker.lorem.words(3) + `-${suffix()}`,
+    title: faker.lorem.words(3) + `-${uniqueSuffix()}`,
     kind: 'QUIZ',
     prompt: faker.lorem.sentence(),
     options,
@@ -87,7 +86,7 @@ export const buildCodeExercise = (
   overrides?: Partial<Omit<Exercise, 'kind'>>,
 ): CodeExercise => {
   return {
-    title: faker.lorem.words(3) + `-${suffix()}`,
+    title: faker.lorem.words(3) + `-${uniqueSuffix()}`,
     kind: 'CODE',
     prompt: 'Implement solve(a, b) that returns the sum of a and b.',
     options: [],
