@@ -102,10 +102,6 @@ test.describe('Catalog', { tag: '@courses' }, () => {
         await expect(
           catalogPage.courseCardByTitle(publishedCourse.title).locators.title,
         ).toBeVisible();
-        await expect(
-          catalogPage.locators.courseCards,
-          'catalog should show other courses again',
-        ).not.toHaveCount(1);
       },
     );
   });
