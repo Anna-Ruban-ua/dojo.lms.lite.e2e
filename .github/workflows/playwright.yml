@@ -57,6 +57,9 @@ jobs:
 
   deploy-report:
     needs: test
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
