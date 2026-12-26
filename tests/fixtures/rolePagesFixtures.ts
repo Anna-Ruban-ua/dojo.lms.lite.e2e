@@ -1,5 +1,13 @@
 import { type APIRequestContext, type Page } from '@playwright/test';
 import { AuthController, LearningController } from '@api';
+import {
+  AdminChapterPage,
+  AdminCoursePage,
+  CatalogPage,
+  ChapterPage,
+  CoursePage,
+  DashboardPage,
+} from '@pages';
 import { adminUser } from '@data';
 import { cachedStorageState } from '@utils';
 import { env } from '@config';
@@ -10,6 +18,16 @@ type RolePagesFixtures = {
   studentApi: { learning: LearningController };
   adminPage: Page;
   studentPage: Page;
+  studentPages: {
+    catalogPage: CatalogPage;
+    coursePage: CoursePage;
+    chapterPage: ChapterPage;
+    dashboardPage: DashboardPage;
+  };
+  adminPages: {
+    adminCoursePage: AdminCoursePage;
+    adminChapterPage: AdminChapterPage;
+  };
 };
 
 export const test = apiTest.extend<RolePagesFixtures>({
@@ -46,5 +64,21 @@ export const test = apiTest.extend<RolePagesFixtures>({
 
     await use(await context.newPage());
     await context.close();
+  },
+
+  studentPages: async ({ studentPage }, use) => {
+    await use({
+      catalogPage: new CatalogPage(studentPage),
+      coursePage: new CoursePage(studentPage),
+      chapterPage: new ChapterPage(studentPage),
+      dashboardPage: new DashboardPage(studentPage),
+    });
+  },
+
+  adminPages: async ({ adminPage }, use) => {
+    await use({
+      adminCoursePage: new AdminCoursePage(adminPage),
+      adminChapterPage: new AdminChapterPage(adminPage),
+    });
   },
 });
