@@ -38,7 +38,7 @@ name: async ({ adminApi, otherFixture }, use) => {
 - Set state through the admin API whenever an admin endpoint can do it (`addStudent` rather than enrolling as the student): it costs no extra sign-in. When the endpoint is the user's own (progress, attempts, homework), use `studentApi.learning`: it reuses the sign-in of `studentPage`.
 - Cleanup goes after `use()` and runs even when the test fails. If the test itself may delete the entity, cleanup accepts 404 (`deleteCourseIfExists`).
 - The LMS deletes chapters, exercises, attempts, homework, enrollments, progress and files together with their course or user (`ON DELETE CASCADE`). A fixture that only adds those needs no cleanup of its own.
-- A list the test fills (`coursesToDelete`, `usersToDelete`) is for entities created in the UI: the test pushes ids, the fixture deletes them after `use()`.
+- A list the test fills (`coursesToDelete`, `usersToDelete`) is for entities the test itself creates, in the UI or through the API: the test pushes ids, the fixture deletes them after `use()`.
 
 ## 4. Scope and options
 
