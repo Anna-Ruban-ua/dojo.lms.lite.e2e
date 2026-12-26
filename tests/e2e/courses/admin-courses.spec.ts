@@ -1,4 +1,5 @@
 import { test, expect } from '@fixtures';
+import { AdminCourseMessage, FormMessage } from '@texts';
 import { adminUser, buildCourse } from '@data';
 
 test.describe('Admin courses', { tag: '@courses' }, () => {
@@ -41,7 +42,7 @@ test.describe('Admin courses', { tag: '@courses' }, () => {
 
         await expect(
           adminCoursePage.settingsForm.locators.successMessage,
-        ).toHaveText('Збережено');
+        ).toHaveText(FormMessage.saved);
         await expect(adminCoursePage.locators.courseHeader).toHaveText(
           updatedCourse.title,
         );
@@ -50,7 +51,7 @@ test.describe('Admin courses', { tag: '@courses' }, () => {
       await test.step('delete course', async () => {
         const dialogMessage = await adminCoursePage.deleteCourse();
 
-        expect(dialogMessage).toBe('Видалити курс і всі його дані?');
+        expect(dialogMessage).toBe(AdminCourseMessage.deleteConfirm);
         await expect(page).toHaveURL(adminCoursesPage.url);
         await expect(
           adminCoursesPage.locators.courseRowByTitle(updatedCourse.title),

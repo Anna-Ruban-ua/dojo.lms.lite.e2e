@@ -4,24 +4,21 @@ import {
   HomeworkStatusLabel,
   LessonTab,
   ReviewMessage,
-} from '@components';
+} from '@texts';
 import { buildHomeworkAnswer, buildReviewFeedback } from '@data';
-import { AdminCoursePage, ChapterPage } from '@pages';
 
 test.describe('Homework', { tag: '@homework' }, () => {
   test(
     '[E2E-0901] Homework goes from submission through revision to accepted',
     { tag: ['@admin', '@student'] },
     async ({
-      adminPage,
-      studentPage,
+      adminPages: { adminCoursePage },
+      studentPages: { chapterPage },
       enrolledStudent,
       publishedCourse,
       courseChapters,
     }) => {
       const [first] = courseChapters;
-      const chapterPage = new ChapterPage(studentPage);
-      const adminCoursePage = new AdminCoursePage(adminPage);
       const review = adminCoursePage.homeworkReview(
         enrolledStudent.email,
         first.title,
@@ -109,14 +106,13 @@ test.describe('Homework', { tag: '@homework' }, () => {
     '[E2E-0902] Revision without a comment is rejected',
     { tag: ['@admin', '@student'] },
     async ({
-      adminPage,
+      adminPages: { adminCoursePage },
       studentApi,
       enrolledStudent,
       publishedCourse,
       courseChapters,
     }) => {
       const [first] = courseChapters;
-      const adminCoursePage = new AdminCoursePage(adminPage);
       const review = adminCoursePage.homeworkReview(
         enrolledStudent.email,
         first.title,

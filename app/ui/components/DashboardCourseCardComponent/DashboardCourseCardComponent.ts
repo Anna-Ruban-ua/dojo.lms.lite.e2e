@@ -3,13 +3,8 @@ import { BaseComponent } from '../BaseComponent';
 import {
   CourseProgressStatus,
   completedChaptersText,
-  DashboardCourseCardComponentLocators,
-} from './DashboardCourseCardComponentLocators';
-
-export {
-  CourseProgressStatus,
-  completedChaptersText,
-} from './DashboardCourseCardComponentLocators';
+} from './DashboardCourseCardComponentTexts';
+import { DashboardCourseCardComponentLocators } from './DashboardCourseCardComponentLocators';
 
 type CourseProgress = { completed: number; total: number };
 

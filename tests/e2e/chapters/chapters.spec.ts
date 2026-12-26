@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures';
+import { FormMessage } from '@texts';
 import { adminUser } from '@data';
-import { AdminChapterPage, ChapterPage, CoursePage } from '@pages';
 
 test.describe('Chapters', { tag: '@chapters' }, () => {
   test.describe('admin', () => {
@@ -54,14 +54,12 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
         '[E2E-0502] Draft chapter is hidden from an enrolled student',
         { tag: '@student' },
         async ({
-          studentPage,
+          studentPages: { coursePage, chapterPage },
           enrolledStudent: _enrolledStudent,
           publishedCourse,
           courseChapters,
         }) => {
           const [first, draft, third] = courseChapters;
-          const coursePage = new CoursePage(studentPage);
-          const chapterPage = new ChapterPage(studentPage);
 
           await test.step('program skips the draft', async () => {
             await coursePage.openCourse(publishedCourse.id);
@@ -91,13 +89,11 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
       '[E2E-0503] Student walks through all chapters forward and back',
       { tag: '@student' },
       async ({
-        studentPage,
+        studentPages: { coursePage, chapterPage },
         enrolledStudent: _enrolledStudent,
         publishedCourse,
         courseChapters,
       }) => {
-        const coursePage = new CoursePage(studentPage);
-        const chapterPage = new ChapterPage(studentPage);
         const [first, ...rest] = courseChapters;
 
         await coursePage.openCourse(publishedCourse.id);
@@ -131,15 +127,13 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
         '[E2E-0504] Chapter published by admin appears for the enrolled student',
         { tag: ['@admin', '@student'] },
         async ({
-          adminPage,
-          studentPage,
+          adminPages: { adminChapterPage },
+          studentPages: { coursePage },
           enrolledStudent: _enrolledStudent,
           publishedCourse,
           courseChapters,
         }) => {
           const [first, draft, third] = courseChapters;
-          const coursePage = new CoursePage(studentPage);
-          const adminChapterPage = new AdminChapterPage(adminPage);
 
           await test.step('student does not see the draft', async () => {
             await coursePage.openCourse(publishedCourse.id);
@@ -152,9 +146,9 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
               ...draft,
               published: true,
             });
-            await expect(
-              adminChapterPage.chapterForm.locators.successMessage,
-            ).toHaveText('Збережено');
+            await expect(adminChapterPage.locators.savedMessage).toHaveText(
+              FormMessage.saved,
+            );
           });
 
           await test.step('student sees the published chapter', async () => {

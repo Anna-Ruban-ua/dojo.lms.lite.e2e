@@ -1,17 +1,17 @@
 import { test, expect } from '@fixtures';
-import { adminUser, createUniqueUser } from '@data';
-import { AdminCoursePage, CatalogPage, ChapterPage, CoursePage } from '@pages';
+import { AdminCourseMessage, FormMessage } from '@texts';
+import { adminUser, buildUser } from '@data';
 
 test.describe('Course access', { tag: '@access' }, () => {
   test(
     '[E2E-0601] Student enrols with «Записатися на курс»',
     { tag: '@student' },
     async ({
+      studentPages: { coursePage },
       studentPage,
       publishedCourse,
       courseChapters: _courseChapters,
     }) => {
-      const coursePage = new CoursePage(studentPage);
       await coursePage.openCourse(publishedCourse.id);
 
       const responsePromise = studentPage.waitForResponse(
@@ -34,27 +34,24 @@ test.describe('Course access', { tag: '@access' }, () => {
     '[E2E-0602] Admin adds a student, and the student gets access',
     { tag: ['@admin', '@student'] },
     async ({
-      adminPage,
-      studentPage,
+      studentPages: { coursePage },
+      adminPages: { adminCoursePage },
       student,
       publishedCourse,
       courseChapters: _courseChapters,
     }) => {
-      const adminCoursePage = new AdminCoursePage(adminPage);
-      const coursePage = new CoursePage(studentPage);
-
       await test.step('admin adds the student by email', async () => {
         await adminCoursePage.openCourse(publishedCourse.id);
         await adminCoursePage.addStudent(student.email);
 
         await expect(adminCoursePage.locators.studentFormSuccess).toHaveText(
-          'Збережено',
+          FormMessage.saved,
         );
         await expect(
           adminCoursePage.locators.studentRowByEmail(student.email),
         ).toBeVisible();
         await expect(adminCoursePage.locators.participantsHeader).toHaveText(
-          'Учасники (1)',
+          AdminCourseMessage.participants(1),
         );
       });
 
@@ -73,13 +70,13 @@ test.describe('Course access', { tag: '@access' }, () => {
       { tag: '@admin' },
       async ({ adminCoursePage, publishedCourse }) => {
         await adminCoursePage.openCourse(publishedCourse.id);
-        await adminCoursePage.addStudent(createUniqueUser().email);
+        await adminCoursePage.addStudent(buildUser().email);
 
         await expect(adminCoursePage.locators.studentFormError).toHaveText(
-          'Користувача з таким email не знайдено',
+          AdminCourseMessage.studentNotFound,
         );
         await expect(adminCoursePage.locators.participantsHeader).toHaveText(
-          'Учасники (0)',
+          AdminCourseMessage.participants(0),
         );
       },
     );
@@ -89,15 +86,13 @@ test.describe('Course access', { tag: '@access' }, () => {
     '[E2E-0604] Revoked student is redirected from a lesson to the catalog',
     { tag: ['@admin', '@student'] },
     async ({
-      adminPage,
+      studentPages: { chapterPage, catalogPage },
+      adminPages: { adminCoursePage },
       studentPage,
       enrolledStudent,
       publishedCourse,
       courseChapters,
     }) => {
-      const adminCoursePage = new AdminCoursePage(adminPage);
-      const chapterPage = new ChapterPage(studentPage);
-      const catalogPage = new CatalogPage(studentPage);
       const [first] = courseChapters;
 
       await test.step('student has access to the lesson', async () => {
@@ -112,7 +107,7 @@ test.describe('Course access', { tag: '@access' }, () => {
         );
 
         expect(dialogMessage).toBe(
-          `Відкликати доступ для ${enrolledStudent.email.toLowerCase()}?`,
+          AdminCourseMessage.revokeConfirm(enrolledStudent.email),
         );
         await expect(
           adminCoursePage.locators.studentRowByEmail(enrolledStudent.email),

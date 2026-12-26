@@ -1,11 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { BaseLocator } from '../BaseLocator';
 
-export const AttachmentMessage = {
-  invalidType: 'Дозволено PDF, TXT, MD, CSV, JSON, PNG, JPG, ZIP',
-  invalidSize: 'Файл має бути від 1 байта до 5 MB',
-} as const;
-
 export class AdminCoursePageLocators extends BaseLocator {
   readonly courseHeader: Locator = this.page.getByRole('heading', { level: 1 });
   readonly settingsForm: Locator = this.page.locator('form').filter({

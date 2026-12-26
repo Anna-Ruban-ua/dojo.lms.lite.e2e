@@ -1,14 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
 
-export const CourseProgressStatus = {
-  completed: 'Завершено',
-  inProgress: 'У процесі',
-} as const;
-
-export const completedChaptersText = (completed: number, total: number) =>
-  `Завершено розділів: ${completed} / ${total}`;
-
 export class DashboardCourseCardComponentLocators extends BaseComponent {
   readonly statusBadge: Locator = this.root.locator('.badge');
   readonly completedChapters: Locator =

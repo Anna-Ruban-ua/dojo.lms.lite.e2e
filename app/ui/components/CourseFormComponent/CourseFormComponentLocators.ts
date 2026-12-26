@@ -10,5 +10,4 @@ export class CourseFormComponentLocators extends BaseComponent {
   readonly publishedCheckbox: Locator = this.root.getByLabel('Опубліковано');
   readonly submitButton: Locator = this.root.getByRole('button');
   readonly successMessage: Locator = this.root.getByRole('status');
-  readonly errorMessage: Locator = this.root.getByRole('alert');
 }

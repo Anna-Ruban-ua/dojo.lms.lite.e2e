@@ -1,11 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
 
-export const QuizMessage = {
-  correct: '✓ Правильно!',
-  wrong: 'Відповідь неправильна. Спробуйте ще раз.',
-} as const;
-
 export class QuizComponentLocators extends BaseComponent {
   readonly doneBadge: Locator = this.root.getByText('✓ Виконано');
   readonly checkButton: Locator = this.root.getByRole('button', {

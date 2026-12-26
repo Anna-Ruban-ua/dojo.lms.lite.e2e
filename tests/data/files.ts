@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { uniqueSuffix } from '@utils';
 
 export type FileData = {
   name: string;
@@ -8,10 +9,8 @@ export type FileData = {
 
 export const maxFileSize = 5 * 1024 * 1024;
 
-const suffix = () => `${Date.now()}${faker.string.alphanumeric(4)}`;
-
 export const buildTextFile = (overrides?: Partial<FileData>): FileData => ({
-  name: `notes-${suffix()}.txt`,
+  name: `notes-${uniqueSuffix()}.txt`,
   mimeType: 'text/plain',
   buffer: Buffer.from(faker.lorem.paragraphs(3)),
   ...overrides,

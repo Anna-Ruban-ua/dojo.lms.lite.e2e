@@ -1,4 +1,5 @@
 import { test, expect } from '@fixtures';
+import { ApiError } from '@api';
 import { studentUser } from '@data';
 import { adminMutationRows } from './roles.data';
 
@@ -22,8 +23,7 @@ test.describe('Roles', { tag: '@roles' }, () => {
     async ({ page, dashboardPage }) => {
       await page.goto('/admin');
 
-      await expect(page).toHaveURL(dashboardPage.url);
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
+      await dashboardPage.expectOpened();
     },
   );
 
@@ -39,7 +39,7 @@ test.describe('Roles', { tag: '@roles' }, () => {
 
         expect(response.status(), `${row.title} should be forbidden`).toBe(403);
         expect(await response.json()).toEqual({
-          error: 'Потрібні права адміністратора',
+          error: ApiError.adminRequired,
         });
       },
     );

@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker';
+import { uniqueSuffix } from '@utils';
 import { env } from '@config';
 
 export type UserData = {
@@ -7,12 +8,10 @@ export type UserData = {
   password: string;
 };
 
-const suffix = () => `${Date.now()}${faker.string.alphanumeric(4)}`;
-
-export const createUniqueUser = (overrides?: Partial<UserData>): UserData => {
+export const buildUser = (overrides?: Partial<UserData>): UserData => {
   return {
     name: faker.person.fullName(),
-    email: `test-user-${suffix()}@te.st`,
+    email: `test-user-${uniqueSuffix()}@te.st`,
     password: faker.internet.password(),
     ...overrides,
   };

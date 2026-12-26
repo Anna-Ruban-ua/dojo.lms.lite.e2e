@@ -2,10 +2,6 @@ import { type Locator } from '@playwright/test';
 import { BaseLocator } from '../BaseLocator';
 
 export class CatalogPageLocators extends BaseLocator {
-  readonly catalogHeader: Locator = this.page.getByRole('heading', {
-    name: 'Курси',
-    level: 1,
-  });
   readonly searchInput: Locator = this.page.getByRole('searchbox', {
     name: 'Пошук',
   });
