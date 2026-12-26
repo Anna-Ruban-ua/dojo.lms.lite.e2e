@@ -1,5 +1,7 @@
 import { test, expect } from '@fixtures';
+import { FormMessage } from '@components';
 import { adminUser, createUniqueUser } from '@data';
+import { AdminCourseMessage } from '@pages';
 
 test.describe('Course access', { tag: '@access' }, () => {
   test(
@@ -44,13 +46,13 @@ test.describe('Course access', { tag: '@access' }, () => {
         await adminCoursePage.addStudent(student.email);
 
         await expect(adminCoursePage.locators.studentFormSuccess).toHaveText(
-          'Збережено',
+          FormMessage.saved,
         );
         await expect(
           adminCoursePage.locators.studentRowByEmail(student.email),
         ).toBeVisible();
         await expect(adminCoursePage.locators.participantsHeader).toHaveText(
-          'Учасники (1)',
+          AdminCourseMessage.participants(1),
         );
       });
 
@@ -72,10 +74,10 @@ test.describe('Course access', { tag: '@access' }, () => {
         await adminCoursePage.addStudent(createUniqueUser().email);
 
         await expect(adminCoursePage.locators.studentFormError).toHaveText(
-          'Користувача з таким email не знайдено',
+          AdminCourseMessage.studentNotFound,
         );
         await expect(adminCoursePage.locators.participantsHeader).toHaveText(
-          'Учасники (0)',
+          AdminCourseMessage.participants(0),
         );
       },
     );
@@ -106,7 +108,7 @@ test.describe('Course access', { tag: '@access' }, () => {
         );
 
         expect(dialogMessage).toBe(
-          `Відкликати доступ для ${enrolledStudent.email.toLowerCase()}?`,
+          AdminCourseMessage.revokeConfirm(enrolledStudent.email),
         );
         await expect(
           adminCoursePage.locators.studentRowByEmail(enrolledStudent.email),

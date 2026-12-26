@@ -1,4 +1,5 @@
 import { test, expect } from '@fixtures';
+import { FormMessage } from '@components';
 import { adminUser } from '@data';
 
 test.describe('Chapters', { tag: '@chapters' }, () => {
@@ -147,7 +148,7 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
             });
             await expect(
               adminChapterPage.chapterForm.locators.successMessage,
-            ).toHaveText('Збережено');
+            ).toHaveText(FormMessage.saved);
           });
 
           await test.step('student sees the published chapter', async () => {

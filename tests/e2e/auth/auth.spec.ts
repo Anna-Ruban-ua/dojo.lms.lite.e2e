@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures';
 import { createUniqueUser } from '@data';
+import { SignInMessage, SignUpMessage } from '@pages';
 import { invalidSignUpRows, protectedPageRows } from './auth.data';
 
 test.describe('Auth', { tag: '@auth' }, () => {
@@ -49,7 +50,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
       expect(response.status(), 'sign-up API should return 409').toBe(409);
 
       await expect(signUpPage.locators.errorMessage).toHaveText(
-        'Цей email уже зареєстровано',
+        SignUpMessage.emailTaken,
       );
     },
   );
@@ -118,7 +119,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
       expect(response.status(), 'sign-in API should return 401').toBe(401);
 
       await expect(signInPage.locators.errorMessage).toHaveText(
-        'Неправильний email або пароль',
+        SignInMessage.wrongCredentials,
       );
     },
   );

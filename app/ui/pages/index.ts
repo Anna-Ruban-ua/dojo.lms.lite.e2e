@@ -1,8 +1,9 @@
-export { SignUpPage } from './SignUpPage/SignUpPage';
-export { SignInPage } from './SignInPage/SignInPage';
+export { SignUpMessage, SignUpPage } from './SignUpPage/SignUpPage';
+export { SignInMessage, SignInPage } from './SignInPage/SignInPage';
 export { CatalogPage } from './CatalogPage/CatalogPage';
 export { AdminCoursesPage } from './AdminCoursesPage/AdminCoursesPage';
 export {
+  AdminCourseMessage,
   AdminCoursePage,
   AttachmentMessage,
 } from './AdminCoursePage/AdminCoursePage';

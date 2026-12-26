@@ -1,6 +1,8 @@
 import { BasePage } from '../BasePage';
 import { SignUpPageLocators } from './SignUpPageLocators';
 
+export { SignUpMessage } from './SignUpPageLocators';
+
 export class SignUpPage extends BasePage {
   readonly url = '/sign-up';
   readonly locators: SignUpPageLocators = new SignUpPageLocators(this.page);

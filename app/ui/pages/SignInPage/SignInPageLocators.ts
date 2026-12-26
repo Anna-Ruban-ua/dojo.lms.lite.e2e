@@ -1,6 +1,10 @@
 import { type Locator } from '@playwright/test';
 import { BaseLocator } from '../BaseLocator';
 
+export const SignInMessage = {
+  wrongCredentials: 'Неправильний email або пароль',
+} as const;
+
 export class SignInPageLocators extends BaseLocator {
   readonly signInHeader: Locator = this.page.getByRole('heading', {
     name: 'Увійти до навчання',
