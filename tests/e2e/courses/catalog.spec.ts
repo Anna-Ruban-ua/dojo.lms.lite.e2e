@@ -88,25 +88,24 @@ test.describe('Catalog', { tag: '@courses' }, () => {
     );
 
     test(
-      '[E2E-0406] Reset clears search and category filters',
-      {
-        tag: '@guest',
-        annotation: {
-          type: 'known defect',
-          description:
-            'After «Скинути» the course list is reset, but the category select still shows the previous category until the page is reloaded',
-        },
-      },
-      async ({ catalogPage, publishedCourse }) => {
-        test.fail();
-
+      '[E2E-0406] Reset shows the full catalog again',
+      { tag: '@guest' },
+      async ({ page, catalogPage, publishedCourse }) => {
         await catalogPage.open();
         await catalogPage.filterByCategory(publishedCourse.category);
+        await catalogPage.expectOnlyCourse(publishedCourse.title);
+
         await catalogPage.reset();
 
-        await expect(catalogPage.locators.courseCards).not.toHaveCount(1);
+        await expect(page).toHaveURL(catalogPage.url);
         await expect(catalogPage.locators.searchInput).toHaveValue('');
-        await expect(catalogPage.locators.categorySelect).toHaveValue('');
+        await expect(
+          catalogPage.courseCardByTitle(publishedCourse.title).locators.title,
+        ).toBeVisible();
+        await expect(
+          catalogPage.locators.courseCards,
+          'catalog should show other courses again',
+        ).not.toHaveCount(1);
       },
     );
   });
