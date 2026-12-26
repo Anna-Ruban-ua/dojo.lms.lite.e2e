@@ -128,3 +128,25 @@ E2E-0407 is a known LMS defect, marked with `test.fail()` and a `known defect` a
 - [`.claude/skills/`](.claude/skills): `page-object`, `fixtures` and `open-pr` skills.
 - [`.claude/agents/code-reviewer.md`](.claude/agents/code-reviewer.md): a read-only reviewer that `open-pr` runs before every pull request.
 - [`.claude/hooks/block-secret-reads.mjs`](.claude/hooks/block-secret-reads.mjs) with `deny` rules in [`.claude/settings.json`](.claude/settings.json): Claude cannot read `.env`, saved sessions or dump the environment.
+
+## How AI was used
+
+The project was built with Claude Code.
+
+**Me**
+
+- set up the project: Playwright config with `webServer`, environment variables validated with `envalid`, ESLint and Prettier, path aliases, and the CI secrets and variables in GitHub
+- designed the base of the framework: `BasePage`, `BaseLocator` and `BaseComponent`, page objects split into actions and locators, API controllers, and fixtures merged with `mergeTests`
+- wrote the first page objects, controllers and fixtures, and the first sign-up tests
+- worked slice by slice, one branch and one pull request per slice, and set the project rules: test IDs and tags, no comments in code, UI texts out of specs
+- reviewed every change before it was committed and every pull request before merging
+- checked the trace of every new test and the mutation check (one broken expectation at a time) to make sure each test does what its title says and fails with a clear message
+- decided which `code-reviewer` findings to fix and whether a behavior is an LMS defect or expected
+
+**Claude**
+
+- reviewed my code and gave hints in the first slices
+- wrote page objects, fixtures, controllers and tests on request in later slices
+- explored live pages through seeds to find roles and accessible names
+- ran lint, typecheck, the tests, trace reviews and mutation checks before each pull request
+- reviewed every branch with the read-only `code-reviewer` agent before a pull request
