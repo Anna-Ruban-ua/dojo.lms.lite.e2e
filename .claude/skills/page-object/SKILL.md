@@ -20,7 +20,7 @@ See [references/ExamplePage.md](references/ExamplePage.md) for a complete page, 
 - LMS seed data (demo courses) may be used to look at a page, never in tests.
 - The LMS source (`../dojo.lms.lite`) is the fallback for states that are hard to reach; search it with `rg`, not `grep -r` (blocked by the secrets hook).
 - Never guess a label or button text. UI strings are Ukrainian and must match exactly.
-- If the page has a block that repeats or appears on several pages (card, form, header), make it a component, not page locators.
+- Make a block a component when it is reused: it repeats on a page (cards, exercises, submissions) or appears on several pages (header, course form). A separate region of a large page with its own root may also be a component (`LessonTabsComponent`, `HomeworkComponent` in `ChapterPage`). A form that exists only on one small page stays in that page (`AdminChapterPage`).
 
 ## 2. Page = folder with two classes
 
