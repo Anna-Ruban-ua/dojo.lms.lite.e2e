@@ -18,7 +18,7 @@ Adds preconditions that tests request by name. See [references/ExampleFixtures.m
 - Data created through the API, and its cleanup: `apiFixtures.ts`.
 - Sessions and signed-in contexts of the default page: `authFixtures.ts`.
 - Watching the default page during every test (console errors): `consoleFixtures.ts`, which overrides `page` so API-only tests do not open a browser.
-- Extra signed-in pages for tests with two users (`adminPage`, `studentPage`) and the student's own API (`studentApi`): `rolePagesFixtures.ts`.
+- Extra signed-in pages for tests with two users (`adminPage`, `studentPage`), their page objects (`adminPages`, `studentPages`) and the student's own API (`studentApi`): `rolePagesFixtures.ts`.
 - A new file only for a new kind of fixture. It extends the test whose fixtures it depends on (`apiTest.extend`) and joins `mergeTests` in `tests/fixtures/index.ts`.
 
 ## 3. Shape

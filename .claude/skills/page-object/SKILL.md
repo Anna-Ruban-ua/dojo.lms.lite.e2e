@@ -22,7 +22,7 @@ See [references/ExamplePage.md](references/ExamplePage.md) for a complete page, 
 - Never guess a label or button text. UI strings are Ukrainian and must match exactly.
 - Make a block a component when it is reused: it repeats on a page (cards, exercises, submissions) or appears on several pages (header, course form). A separate region of a large page with its own root may also be a component (`LessonTabsComponent`, `HomeworkComponent` in `ChapterPage`). A form that exists only on one small page stays in that page (`AdminChapterPage`).
 
-## 2. Page = folder with two classes
+## 2. Page = folder with two classes (plus an optional texts file)
 
 `app/ui/pages/<Name>Page/`:
 
@@ -83,7 +83,8 @@ The header comes from `BasePage` as `this.header`; never locate it again in a pa
 1. Export the page from `app/ui/pages/index.ts`: `export { <Name>Page } from './<Name>Page/<Name>Page';`
 2. Add a fixture in `tests/fixtures/pagesFixtures.ts`: type field `<name>Page: <Name>Page;` and
    `<name>Page: async ({ page }, use) => { await use(new <Name>Page(page)); },`
-3. Import in code through aliases: `@pages`, `@data`; inside `app/ui` use relative imports.
+3. If a student or two-user test needs the page, also add it to `studentPages` or `adminPages` in `tests/fixtures/rolePagesFixtures.ts`: specs never call `new <Name>Page(...)`.
+4. Import in code through aliases: `@pages`, `@data`; inside `app/ui` use relative imports. Specs import texts from `@texts`, never `@pages` / `@components`.
 
 ## 7. Done when
 
