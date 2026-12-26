@@ -56,7 +56,12 @@ test.describe('Sign-up', { tag: '@auth' }, () => {
     test(
       `[${row.testId}] ${row.title}`,
       { tag: '@sign-up' },
-      async ({ signUpPage }) => {
+      async ({ page, signUpPage }) => {
+        const signUpRequests: string[] = [];
+        page.on('request', (request) => {
+          const { pathname } = new URL(request.url());
+          if (pathname === '/api/auth/sign-up') signUpRequests.push(pathname);
+        });
         await signUpPage.open();
         await signUpPage.register({ ...buildUser(), ...row.overrides });
 
@@ -66,6 +71,9 @@ test.describe('Sign-up', { tag: '@auth' }, () => {
         );
         expect(failedCheck, `${row.field} should fail with ${row.reason}`).toBe(
           true,
+        );
+        expect(signUpRequests, 'sign-up request should not be sent').toEqual(
+          [],
         );
       },
     );

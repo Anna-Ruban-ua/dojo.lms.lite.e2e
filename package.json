@@ -6,8 +6,7 @@
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
-    "test:smoke": "playwright test --grep @smoke",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
     "report": "playwright show-report",
     "seed": "SEED=1 playwright test --debug=cli"

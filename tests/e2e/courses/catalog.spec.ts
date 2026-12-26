@@ -1,5 +1,6 @@
 import { test, expect } from '@fixtures';
 import { faker } from '@faker-js/faker';
+import { buildCourse } from '@data';
 
 test.describe('Catalog', { tag: '@courses' }, () => {
   test.describe('draft course', () => {
@@ -90,7 +91,17 @@ test.describe('Catalog', { tag: '@courses' }, () => {
     test(
       '[E2E-0406] Reset shows the full catalog again',
       { tag: '@guest' },
-      async ({ page, catalogPage, publishedCourse }) => {
+      async ({
+        page,
+        adminApi,
+        catalogPage,
+        publishedCourse,
+        coursesToDelete,
+      }) => {
+        const otherCourse = buildCourse();
+        const { id } = await adminApi.courses.createCourse(otherCourse);
+        coursesToDelete.push(id);
+
         await catalogPage.open();
         await catalogPage.filterByCategory(publishedCourse.category);
         await catalogPage.expectOnlyCourse(publishedCourse.title);
@@ -100,6 +111,9 @@ test.describe('Catalog', { tag: '@courses' }, () => {
         await expect(page).toHaveURL(catalogPage.url);
         await expect(
           catalogPage.courseCardByTitle(publishedCourse.title).locators.title,
+        ).toBeVisible();
+        await expect(
+          catalogPage.courseCardByTitle(otherCourse.title).locators.title,
         ).toBeVisible();
       },
     );
@@ -115,13 +129,12 @@ test.describe('Catalog', { tag: '@courses' }, () => {
         },
       },
       async ({ page, catalogPage, publishedCourse }) => {
-        test.fail();
-
         await catalogPage.open();
         await catalogPage.filterByCategory(publishedCourse.category);
         await catalogPage.reset();
         await expect(page).toHaveURL(catalogPage.url);
 
+        test.fail();
         await expect(catalogPage.locators.categorySelect).toHaveValue('');
       },
     );
