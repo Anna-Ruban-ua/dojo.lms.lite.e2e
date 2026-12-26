@@ -7,7 +7,6 @@ This is the reference pattern. If existing files differ from it, follow this exa
 ```ts
 type ApiFixtures = {
   adminApi: {
-    auth: AuthController;
     users: UserController;
     courses: CourseController;
     chapters: ChapterController;
@@ -33,12 +32,10 @@ export const test = base.extend<TestFixtures, ApiFixtures>({
       const context = await playwright.request.newContext({
         baseURL: env.BASE_URL,
         extraHTTPHeaders: { Origin: env.BASE_URL },
+        storageState: await cachedStorageState(playwright.request, adminUser),
       });
-      const auth = new AuthController(context);
-      await auth.signIn(adminUser);
 
       await use({
-        auth,
         users: new UserController(context),
         courses: new CourseController(context),
         chapters: new ChapterController(context),
