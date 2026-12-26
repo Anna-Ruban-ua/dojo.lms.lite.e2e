@@ -19,7 +19,7 @@ paths:
 - A fixture the test needs only for its side effect is requested with an underscore name (`enrolledStudent: _enrolledStudent`), never through a dummy assertion.
 - Preconditions go through fixtures and the API (`student`, `publishedCourse`, `courseOptions`), not through UI steps.
 - Data the test creates in the UI is cleaned up by a fixture: push its id to `usersToDelete` or `coursesToDelete`. No cleanup code in the test body.
-- Test data comes from builders (`createUniqueUser`, `buildCourse`) with overrides, never hard-coded emails or titles.
+- Test data comes from builders (`buildUser`, `buildCourse`) with overrides, never hard-coded emails or titles.
 - A test with several phases splits them with `test.step('<phase>')`.
 
 ## Assertions

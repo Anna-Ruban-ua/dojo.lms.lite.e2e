@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures';
 import { AdminCourseMessage, FormMessage } from '@texts';
-import { adminUser, createUniqueUser } from '@data';
+import { adminUser, buildUser } from '@data';
 
 test.describe('Course access', { tag: '@access' }, () => {
   test(
@@ -70,7 +70,7 @@ test.describe('Course access', { tag: '@access' }, () => {
       { tag: '@admin' },
       async ({ adminCoursePage, publishedCourse }) => {
         await adminCoursePage.openCourse(publishedCourse.id);
-        await adminCoursePage.addStudent(createUniqueUser().email);
+        await adminCoursePage.addStudent(buildUser().email);
 
         await expect(adminCoursePage.locators.studentFormError).toHaveText(
           AdminCourseMessage.studentNotFound,

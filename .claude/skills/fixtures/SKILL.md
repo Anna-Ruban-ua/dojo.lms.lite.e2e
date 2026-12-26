@@ -32,7 +32,7 @@ name: async ({ adminApi, otherFixture }, use) => {
 ```
 
 - Add the fixture to the type in the same file. `test.extend<TestFixtures, WorkerFixtures>` takes exactly two type arguments.
-- Data comes from builders in `tests/data` (`buildCourse`, `buildChapter`, `createUniqueUser`) and is unique per test.
+- Data comes from builders in `tests/data` (`buildCourse`, `buildChapter`, `buildUser`) and is unique per test.
 - `use()` gets what the test needs: the built data plus the ids the API returned (`{ ...course, id }`).
 - A fixture that only links existing fixtures (a student enrolled in a course) passes on the entity it changes (`use(student)`); the test takes the rest from their own fixtures (`publishedCourse`).
 - Set state through the admin API whenever an admin endpoint can do it (`addStudent` rather than enrolling as the student): it costs no extra sign-in. When the endpoint is the user's own (progress, attempts, homework), use `studentApi.learning`: it reuses the sign-in of `studentPage`.

@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures';
 import { SignUpMessage } from '@texts';
-import { createUniqueUser } from '@data';
+import { buildUser } from '@data';
 import { invalidSignUpRows } from './sign-up.data';
 
 test.describe('Sign-up', { tag: '@auth' }, () => {
@@ -8,7 +8,7 @@ test.describe('Sign-up', { tag: '@auth' }, () => {
     '[E2E-0101] Successful user registration with valid data',
     { tag: '@sign-up' },
     async ({ page, signUpPage, dashboardPage, usersToDelete }) => {
-      const user = createUniqueUser();
+      const user = buildUser();
       await signUpPage.open();
 
       const responsePromise = page.waitForResponse(
@@ -40,7 +40,7 @@ test.describe('Sign-up', { tag: '@auth' }, () => {
       );
 
       await signUpPage.register({
-        ...createUniqueUser(),
+        ...buildUser(),
         email: student.email,
       });
       const response = await responsePromise;
@@ -58,7 +58,7 @@ test.describe('Sign-up', { tag: '@auth' }, () => {
       { tag: '@sign-up' },
       async ({ signUpPage }) => {
         await signUpPage.open();
-        await signUpPage.register({ ...createUniqueUser(), ...row.overrides });
+        await signUpPage.register({ ...buildUser(), ...row.overrides });
 
         const failedCheck = await signUpPage.locators[row.field].evaluate(
           (input: HTMLInputElement, reason) => input.validity[reason],

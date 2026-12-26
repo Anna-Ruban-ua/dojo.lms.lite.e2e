@@ -8,7 +8,7 @@ export type UserData = {
   password: string;
 };
 
-export const createUniqueUser = (overrides?: Partial<UserData>): UserData => {
+export const buildUser = (overrides?: Partial<UserData>): UserData => {
   return {
     name: faker.person.fullName(),
     email: `test-user-${uniqueSuffix()}@te.st`,
