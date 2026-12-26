@@ -17,7 +17,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 - `*Texts.ts` next to a page or component: UI texts tests compare with, collected in `app/ui/texts.ts` (`@texts`).
 - `app/ui/modals`: native dialogs (`ConfirmDialog`).
 - `app/api`: controllers for HTTP requests to the LMS, used for preconditions and cleanup, not for assertions.
-- `app/utils`: helpers shared by fixtures and seeds (`cachedStorageState` keeps one session per user in `.auth/`).
+- `app/utils`: helpers that know nothing about the LMS pages (`cachedStorageState` keeps one session per user in `.auth/`; `uniqueSuffix` makes test data unique).
 - `tests/fixtures`:
   - `pagesFixtures`: page objects;
   - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments, exercises and files; users and courses are deleted after the test, the rest goes with them;
