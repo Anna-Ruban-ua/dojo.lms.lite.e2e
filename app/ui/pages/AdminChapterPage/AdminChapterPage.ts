@@ -1,5 +1,4 @@
 import { type Chapter } from '@data';
-import { ChapterFormComponent } from '../../components';
 import { BasePage } from '../BasePage';
 import { AdminChapterPageLocators } from './AdminChapterPageLocators';
 
@@ -8,14 +7,17 @@ export class AdminChapterPage extends BasePage {
   readonly locators: AdminChapterPageLocators = new AdminChapterPageLocators(
     this.page,
   );
-  readonly chapterForm = new ChapterFormComponent(this.locators.chapterForm);
 
   async openChapter(courseId: string, chapterId: string) {
     await this.page.goto(`${this.url}/${courseId}/chapters/${chapterId}`);
   }
 
   async updateChapter(chapter: Chapter) {
-    await this.chapterForm.fill(chapter);
-    await this.chapterForm.submit();
+    await this.locators.titleInput.fill(chapter.title);
+    await this.locators.notesInput.fill(chapter.notes);
+    await this.locators.videoUrlInput.fill(chapter.video_url);
+    await this.locators.homeworkInput.fill(chapter.homework);
+    await this.locators.publishedCheckbox.setChecked(chapter.published);
+    await this.locators.saveButton.click();
   }
 }

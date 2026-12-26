@@ -146,9 +146,9 @@ test.describe('Chapters', { tag: '@chapters' }, () => {
               ...draft,
               published: true,
             });
-            await expect(
-              adminChapterPage.chapterForm.locators.successMessage,
-            ).toHaveText(FormMessage.saved);
+            await expect(adminChapterPage.locators.savedMessage).toHaveText(
+              FormMessage.saved,
+            );
           });
 
           await test.step('student sees the published chapter', async () => {
