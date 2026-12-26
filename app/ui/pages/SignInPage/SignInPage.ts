@@ -2,8 +2,6 @@ import { type Credentials } from '../../../utils';
 import { BasePage } from '../BasePage';
 import { SignInPageLocators } from './SignInPageLocators';
 
-export { SignInMessage } from './SignInPageLocators';
-
 const maxTabsToForm = 20;
 
 export class SignInPage extends BasePage {

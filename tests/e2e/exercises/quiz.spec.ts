@@ -1,5 +1,5 @@
 import { test, expect } from '@fixtures';
-import { LessonTab, QuizMessage } from '@components';
+import { LessonTab, QuizMessage } from '@texts';
 import { correctOption, wrongOption } from '@data';
 
 test.describe('Quiz', { tag: '@exercises' }, () => {

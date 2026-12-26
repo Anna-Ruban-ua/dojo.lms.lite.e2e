@@ -1,6 +1,6 @@
 import { test, expect } from '@fixtures';
+import { SignInMessage, SignUpMessage } from '@texts';
 import { createUniqueUser } from '@data';
-import { SignInMessage, SignUpMessage } from '@pages';
 import { invalidSignUpRows, protectedPageRows } from './auth.data';
 
 test.describe('Auth', { tag: '@auth' }, () => {

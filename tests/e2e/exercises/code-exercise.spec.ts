@@ -1,5 +1,5 @@
 import { test, expect } from '@fixtures';
-import { LessonTab } from '@components';
+import { LessonTab } from '@texts';
 import {
   codeSolutionRows,
   runnerTimeout,

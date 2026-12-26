@@ -4,7 +4,7 @@ import {
   HomeworkStatusLabel,
   LessonTab,
   ReviewMessage,
-} from '@components';
+} from '@texts';
 import { buildHomeworkAnswer, buildReviewFeedback } from '@data';
 
 test.describe('Homework', { tag: '@homework' }, () => {

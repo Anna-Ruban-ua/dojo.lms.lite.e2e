@@ -19,7 +19,8 @@
       "@fixtures": ["./tests/fixtures/index.ts"],
       "@data": ["./tests/data/index.ts"],
       "@utils": ["./app/utils/index.ts"],
-      "@config": ["./app/config/env.ts"]
+      "@config": ["./app/config/env.ts"],
+      "@texts": ["./app/ui/texts.ts"]
     }
   },
   "exclude": ["node_modules"]

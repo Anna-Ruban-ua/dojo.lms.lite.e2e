@@ -1,7 +1,6 @@
 import { test, expect } from '@fixtures';
-import { FormMessage } from '@components';
+import { AdminCourseMessage, FormMessage } from '@texts';
 import { adminUser, buildCourse } from '@data';
-import { AdminCourseMessage } from '@pages';
 
 test.describe('Admin courses', { tag: '@courses' }, () => {
   test.use({ userToLogin: adminUser });

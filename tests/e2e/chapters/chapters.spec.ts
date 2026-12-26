@@ -1,5 +1,5 @@
 import { test, expect } from '@fixtures';
-import { FormMessage } from '@components';
+import { FormMessage } from '@texts';
 import { adminUser } from '@data';
 
 test.describe('Chapters', { tag: '@chapters' }, () => {

@@ -4,11 +4,6 @@ import { ConfirmDialog } from '../../modals';
 import { BasePage } from '../BasePage';
 import { AdminCoursePageLocators } from './AdminCoursePageLocators';
 
-export {
-  AdminCourseMessage,
-  AttachmentMessage,
-} from './AdminCoursePageLocators';
-
 export class AdminCoursePage extends BasePage {
   readonly url = '/admin/courses';
   readonly locators: AdminCoursePageLocators = new AdminCoursePageLocators(

@@ -1,15 +1,6 @@
 import { type Locator } from '@playwright/test';
 import { BaseComponent } from '../BaseComponent';
-
-export const HomeworkStatusLabel = {
-  pending: 'Очікує перевірки',
-  revision: 'Потрібне доопрацювання',
-  accepted: 'Зараховано',
-} as const;
-
-export const HomeworkMessage = {
-  accepted: '✓ Домашнє завдання зараховано',
-} as const;
+import { HomeworkMessage } from './HomeworkComponentTexts';
 
 export class HomeworkComponentLocators extends BaseComponent {
   readonly status: Locator = this.root.getByRole('strong');
