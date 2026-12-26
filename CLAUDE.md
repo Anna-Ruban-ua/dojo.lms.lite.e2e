@@ -21,7 +21,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
   - `pagesFixtures`: page objects;
   - `apiFixtures`: admin API, plus test users, courses, chapters, enrollments, exercises and files; users and courses are deleted after the test, the rest goes with them;
   - `authFixtures`: login via `storageState`, `userRequest`;
-  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`);
+  - `rolePagesFixtures`: `adminPage` and `studentPage`, separate browser contexts for tests with two users, with their page objects in `adminPages` / `studentPages`; `studentApi.learning` for the student's own actions through the API (read a chapter, answer an exercise, submit homework). `studentPage` and `studentApi` share one sign-in (`studentRequest`);
   - `consoleFixtures`: wraps `page` and collects console errors and uncaught page errors into a `console-errors` attachment. Options: `consoleErrors` (`off` / `app` / `all`), `ignoredConsoleErrors` (a `RegExp`; by default the browser's "Failed to load resource" lines for 4xx and aborted requests, which negative tests provoke on purpose; 5xx stays reported) and `failOnConsoleErrors` (from `FAIL_ON_CONSOLE_ERRORS`). Only the default `page` is watched, not `adminPage` / `studentPage`; uncaught page errors are always reported, without the `app` and `ignoredConsoleErrors` filters.
 
   All of them are merged in `index.ts` with `mergeTests`.

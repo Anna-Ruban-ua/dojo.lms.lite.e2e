@@ -15,7 +15,7 @@ paths:
 
 - Imports: `test` and `expect` from `@fixtures`, data from `@data`.
 - Signed-in role: `test.use({ userToLogin: adminUser })` on the `describe`. UI login only in tests of login itself.
-- A test with two users, or with a student created for the test, works through `adminPage` / `studentPage` and builds page objects on them (`new CoursePage(studentPage)`).
+- A test with two users, or with a student created for the test, takes its page objects from `studentPages` / `adminPages` (`studentPages: { chapterPage }`), never `new XPage(...)` in the spec. `studentPage` / `adminPage` directly only for page-level calls (`reload`, `waitForResponse`, `toHaveURL`).
 - A fixture the test needs only for its side effect is requested with an underscore name (`enrolledStudent: _enrolledStudent`), never through a dummy assertion.
 - Preconditions go through fixtures and the API (`student`, `publishedCourse`, `courseOptions`), not through UI steps.
 - Data the test creates in the UI is cleaned up by a fixture: push its id to `usersToDelete` or `coursesToDelete`. No cleanup code in the test body.
