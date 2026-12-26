@@ -23,8 +23,7 @@ test.describe('Roles', { tag: '@roles' }, () => {
     async ({ page, dashboardPage }) => {
       await page.goto('/admin');
 
-      await expect(page).toHaveURL(dashboardPage.url);
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
+      await dashboardPage.expectOpened();
     },
   );
 

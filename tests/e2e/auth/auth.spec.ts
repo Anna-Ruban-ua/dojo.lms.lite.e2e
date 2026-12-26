@@ -23,10 +23,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
       expect(response.status(), 'sign-up API should return 201').toBe(201);
       usersToDelete.push((await response.json()).user.id);
 
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
-      await expect(dashboardPage.locators.dashboardGreeting).toContainText(
-        user.name,
-      );
+      await dashboardPage.expectGreeting(user.name);
     },
   );
 
@@ -91,10 +88,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
       const response = await responsePromise;
       expect(response.status(), 'sign-in API should return 200').toBe(200);
 
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
-      await expect(dashboardPage.locators.dashboardGreeting).toContainText(
-        student.name,
-      );
+      await dashboardPage.expectGreeting(student.name);
     },
   );
 
@@ -130,7 +124,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
     async ({ page, context, signInPage, dashboardPage, student }) => {
       await signInPage.open();
       await signInPage.login(student);
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
+      await dashboardPage.expectOpened();
 
       const sessionCookie = (await context.cookies()).find(
         (cookie) => cookie.name === 'dojo_session',
@@ -142,30 +136,25 @@ test.describe('Auth', { tag: '@auth' }, () => {
 
       await page.reload();
 
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
-      await expect(dashboardPage.locators.dashboardGreeting).toContainText(
-        student.name,
-      );
+      await dashboardPage.expectGreeting(student.name);
     },
   );
 
   test(
     '[E2E-0204] Signed out user is redirected to sign-in',
     { tag: '@sign-in' },
-    async ({ page, signInPage, dashboardPage, student }) => {
+    async ({ signInPage, dashboardPage, student }) => {
       await signInPage.open();
       await signInPage.login(student);
-      await expect(dashboardPage.locators.dashboardHeader).toBeVisible();
+      await dashboardPage.expectOpened();
 
       await dashboardPage.header.signOut();
 
-      await expect(page).toHaveURL(signInPage.url);
-      await expect(signInPage.locators.signInHeader).toBeVisible();
+      await signInPage.expectOpened();
 
       await dashboardPage.open();
 
-      await expect(page).toHaveURL(signInPage.url);
-      await expect(signInPage.locators.signInHeader).toBeVisible();
+      await signInPage.expectOpened();
     },
   );
 
@@ -176,8 +165,7 @@ test.describe('Auth', { tag: '@auth' }, () => {
       async ({ page, signInPage }) => {
         await page.goto(row.path);
 
-        await expect(page).toHaveURL(signInPage.url);
-        await expect(signInPage.locators.signInHeader).toBeVisible();
+        await signInPage.expectOpened();
       },
     );
   }
