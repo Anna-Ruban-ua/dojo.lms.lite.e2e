@@ -4,9 +4,7 @@
 
 End-to-end tests for [dojo.lms.lite](https://github.com/Anna-Ruban-ua/dojo.lms.lite), a small learning management system, written with Playwright and TypeScript. The capstone project of the QA Dojo course "E2E automation: Playwright + AI".
 
-56 tests cover sign-up and sign-in, roles, courses, chapters, course access, quizzes, JavaScript exercises, homework review, course progress, files, API security and a few UX checks. Every test creates its own data through the API and removes it afterwards.
-
-![HTML report](docs/images/html-report.png)
+The tests cover sign-up and sign-in, roles, courses, chapters, course access, quizzes, JavaScript exercises, homework review, course progress, files, API security and a few UX checks (see [Test coverage](#test-coverage)). Tests create their own data and remove it afterwards. The [latest HTML report](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/) is published from `main`.
 
 ## Getting started
 
@@ -30,20 +28,20 @@ Requirements: Node.js 22 and Git.
    npx playwright install chromium
    ```
 
-3. Create `.env` from `.env.example` and fill in the LMS address and the seed accounts (`BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `STUDENT_EMAIL`, `STUDENT_PASSWORD`). `FAIL_ON_CONSOLE_ERRORS=true` makes console errors fail a test. The values are validated in [`app/config/env.ts`](app/config/env.ts).
+3. Create `.env` from `.env.example`: `BASE_URL=http://127.0.0.1:3106` (the address `webServer` waits on), and the seed accounts from the LMS fork's README. `FAIL_ON_CONSOLE_ERRORS=true` makes console errors fail a test. The values are validated in [`app/config/env.ts`](app/config/env.ts).
 
 ## Running
 
-| Command                              | What it does                                                                                                                    |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `npm test`                           | Runs all tests. Playwright starts the LMS with a fresh database (`webServer` in [`playwright.config.ts`](playwright.config.ts)) |
-| `npm run test:headed`                | The same in a visible browser                                                                                                   |
-| `npx playwright test --ui`           | UI mode                                                                                                                         |
-| `npm run report`                     | Opens the last HTML report                                                                                                      |
-| `npm run lint` / `npm run typecheck` | ESLint with Prettier / TypeScript                                                                                               |
-| `npm run seed -- -g "<seed title>"`  | Opens the app in a prepared state for exploration, see [Seeds](#seeds)                                                          |
+| Command                              | What it does                                                                                                                                                           |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm test`                           | Runs all tests. Playwright starts the LMS with a fresh database, or reuses one that is already running (`webServer` in [`playwright.config.ts`](playwright.config.ts)) |
+| `npm run test:headed`                | The same in a visible browser                                                                                                                                          |
+| `npx playwright test --ui`           | UI mode                                                                                                                                                                |
+| `npm run report`                     | Opens the last HTML report                                                                                                                                             |
+| `npm run lint` / `npm run typecheck` | ESLint with Prettier / TypeScript                                                                                                                                      |
+| `npm run seed -- -g "<seed title>"`  | Opens the app in a prepared state for exploration, see [Seeds](#seeds)                                                                                                 |
 
-CI runs lint, typecheck and the tests on every push and pull request to `main` ([workflow](.github/workflows/playwright.yml)) and attaches the HTML report as an artifact. After each run on `main` the report is published to GitHub Pages: [latest report](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/).
+CI runs lint, typecheck and the tests on every push and pull request to `main` ([workflow](.github/workflows/playwright.yml)) and attaches the HTML report as an artifact. After each run on `main` the report is published to GitHub Pages.
 
 ## Project structure
 
@@ -91,29 +89,29 @@ E2E-0407 is a known LMS defect, marked with `test.fail()` and a `known defect` a
 
 ## Where the course requirements are met
 
-| Requirement                            | Where                                                                                                                                                                                                                                                |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ≥ 10 tests of the main features        | 56 tests, see [Test coverage](#test-coverage)                                                                                                                                                                                                        |
-| Fixtures (`test.extend`, `mergeTests`) | [`tests/fixtures/`](tests/fixtures), merged in [`index.ts`](tests/fixtures/index.ts)                                                                                                                                                                 |
-| Configured `playwright.config.ts`      | [`playwright.config.ts`](playwright.config.ts): webServer, reporters, retries and workers for CI, seed mode                                                                                                                                          |
-| ≥ 5 page objects for pages and modals  | 9 pages in [`app/ui/pages/`](app/ui/pages), [`ConfirmDialog`](app/ui/modals/ConfirmDialog.ts)                                                                                                                                                        |
-| Loops and conditions                   | `for...of` over chapters in [`chapters.spec.ts`](tests/e2e/chapters/chapters.spec.ts) and over DDT rows; `if` in [`consoleFixtures.ts`](tests/fixtures/consoleFixtures.ts) and [`authFixtures.ts`](tests/fixtures/authFixtures.ts)                   |
-| ≥ 1 data-driven scenario               | [`sign-up.data.ts`](tests/e2e/auth/sign-up.data.ts), [`roles.data.ts`](tests/e2e/roles/roles.data.ts), [`code-exercise.data.ts`](tests/e2e/exercises/code-exercise.data.ts), [`files.data.ts`](tests/e2e/files/files.data.ts)                        |
-| Network checks                         | `waitForResponse` in [`sign-up.spec.ts`](tests/e2e/auth/sign-up.spec.ts), [`access.spec.ts`](tests/e2e/access/access.spec.ts), [`quiz.spec.ts`](tests/e2e/exercises/quiz.spec.ts); `page.route` in [`network.spec.ts`](tests/e2e/ux/network.spec.ts) |
-| GitHub Actions                         | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml)                                                                                                                                                                               |
-| ⭐ storageState                        | [`cachedStorageState`](app/utils/auth/storageState.ts) used by [`authFixtures.ts`](tests/fixtures/authFixtures.ts)                                                                                                                                   |
-| ⭐ Cookies                             | E2E-0203 checks the httpOnly session cookie in [`sign-in.spec.ts`](tests/e2e/auth/sign-in.spec.ts)                                                                                                                                                   |
-| ⭐ Sign-in through HTTP                | [`AuthController`](app/api/AuthController.ts) in the session fixtures; UI sign-in only in sign-in tests                                                                                                                                              |
-| ⭐ ESLint and Prettier                 | [`eslint.config.mts`](eslint.config.mts), [`.prettierrc`](.prettierrc)                                                                                                                                                                               |
-| ⭐ Path aliases                        | [`tsconfig.json`](tsconfig.json): `@pages`, `@components`, `@texts`, `@api`, `@data`, `@fixtures`, `@config`, `@utils`                                                                                                                               |
-| ⭐ Console errors                      | [`consoleFixtures.ts`](tests/fixtures/consoleFixtures.ts) with `off` / `app` / `all` modes                                                                                                                                                           |
-| ⭐ Composition                         | components inside pages, for example `ChapterPage` with lesson tabs, homework, quiz and code exercise components                                                                                                                                     |
+| Requirement                            | Where                                                                                                                                                                                                                                                                              |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ≥ 10 tests of the main features        | see [Test coverage](#test-coverage)                                                                                                                                                                                                                                                |
+| Fixtures (`test.extend`, `mergeTests`) | [`tests/fixtures/`](tests/fixtures), merged in [`index.ts`](tests/fixtures/index.ts)                                                                                                                                                                                               |
+| Configured `playwright.config.ts`      | [`playwright.config.ts`](playwright.config.ts): webServer, reporters, retries and workers for CI, seed mode                                                                                                                                                                        |
+| ≥ 5 page objects for pages and modals  | pages in [`app/ui/pages/`](app/ui/pages), [`ConfirmDialog`](app/ui/modals/ConfirmDialog.ts)                                                                                                                                                                                        |
+| Loops and conditions                   | `for...of` over chapters in [`chapters.spec.ts`](tests/e2e/chapters/chapters.spec.ts) and over DDT rows; `if` in [`consoleFixtures.ts`](tests/fixtures/consoleFixtures.ts) and [`authFixtures.ts`](tests/fixtures/authFixtures.ts)                                                 |
+| ≥ 1 data-driven scenario               | [`sign-up.data.ts`](tests/e2e/auth/sign-up.data.ts), [`sign-in.data.ts`](tests/e2e/auth/sign-in.data.ts), [`roles.data.ts`](tests/e2e/roles/roles.data.ts), [`code-exercise.data.ts`](tests/e2e/exercises/code-exercise.data.ts), [`files.data.ts`](tests/e2e/files/files.data.ts) |
+| Network checks                         | `waitForResponse` in [`sign-up.spec.ts`](tests/e2e/auth/sign-up.spec.ts), [`access.spec.ts`](tests/e2e/access/access.spec.ts), [`quiz.spec.ts`](tests/e2e/exercises/quiz.spec.ts); `page.route` in [`network.spec.ts`](tests/e2e/ux/network.spec.ts)                               |
+| GitHub Actions                         | [`.github/workflows/playwright.yml`](.github/workflows/playwright.yml)                                                                                                                                                                                                             |
+| ⭐ storageState                        | [`cachedStorageState`](app/utils/auth/storageState.ts) used by [`authFixtures.ts`](tests/fixtures/authFixtures.ts)                                                                                                                                                                 |
+| ⭐ Cookies                             | E2E-0203 checks the httpOnly session cookie in [`sign-in.spec.ts`](tests/e2e/auth/sign-in.spec.ts)                                                                                                                                                                                 |
+| ⭐ Sign-in through HTTP                | [`AuthController`](app/api/AuthController.ts) in the session fixtures; UI sign-in only in sign-in tests                                                                                                                                                                            |
+| ⭐ ESLint and Prettier                 | [`eslint.config.mts`](eslint.config.mts), [`.prettierrc`](.prettierrc)                                                                                                                                                                                                             |
+| ⭐ Path aliases                        | [`tsconfig.json`](tsconfig.json): `@pages`, `@components`, `@texts`, `@api`, `@data`, `@fixtures`, `@config`, `@utils`                                                                                                                                                             |
+| ⭐ Console errors                      | [`consoleFixtures.ts`](tests/fixtures/consoleFixtures.ts) with `off` / `app` / `all` modes                                                                                                                                                                                         |
+| ⭐ Composition                         | components inside pages, for example `ChapterPage` with lesson tabs, homework, quiz and code exercise components                                                                                                                                                                   |
 
 ## Design decisions
 
 - **Sessions come from a fixture, not from a global setup.** [`cachedStorageState`](app/utils/auth/storageState.ts) keeps one saved session per user and checks it with `GET /dashboard` before use. A session that was revoked (for example by signing out) or that belongs to a previous run's database is replaced by a fresh sign-in. The role is chosen per `describe` with `test.use({ userToLogin })`.
 - **HTTP 429 and parallel runs.** The LMS hashes at most two passwords at the same time for the whole server, so a pool of users would not help. Locally the suite runs with two workers and in CI with one, and sign-ins are kept to a minimum: the cached session, one shared sign-in for a student's API and browser page (`studentRequest`), and the admin API signed in once per worker.
-- **Each test owns its data.** Users, courses and files are created through the API in fixtures and deleted after the test; chapters, enrollments, attempts and submissions go with their course or user.
+- **Each test owns its data.** Users and courses are created in fixtures and deleted after the test; chapters, enrollments, exercises, attempts, submissions and files go with their course or user.
 - **Controllers expect success.** They serve preconditions and cleanup. Tests that check an error response call the API themselves through `userRequest` or `request`.
 - **UI texts live next to their page.** `*Texts.ts` files hold the messages and labels tests compare with, so a text change in the LMS is fixed in one place.
 
