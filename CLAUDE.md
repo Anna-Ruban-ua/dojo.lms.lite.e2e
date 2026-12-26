@@ -4,7 +4,7 @@ E2E tests (Playwright + TypeScript) for the `dojo.lms.lite` LMS. The app is test
 
 ## Running
 
-- Setup, commands, CI and seeds: [README.md](README.md). The LMS fork must sit next door in `../dojo.lms.lite`; `webServer` starts it with a fresh DB or reuses one that is already running.
+- Setup, commands, CI and seeds: [README.md](README.md). The LMS fork must sit next door in `../dojo.lms.lite`; `webServer` starts it through `scripts/e2e-server.mjs` with a fresh DB or reuses one that is already running.
 - Env is validated in `app/config/env.ts` (`@config`). In CI the values come from repository `vars` and `secrets`.
 - Exploring a live page through a seed: steps are in the `page-object` skill.
 
