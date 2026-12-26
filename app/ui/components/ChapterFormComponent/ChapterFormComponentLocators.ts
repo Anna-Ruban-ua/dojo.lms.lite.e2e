@@ -13,5 +13,4 @@ export class ChapterFormComponentLocators extends BaseComponent {
     name: 'Зберегти розділ',
   });
   readonly successMessage: Locator = this.root.getByRole('status');
-  readonly errorMessage: Locator = this.root.getByRole('alert');
 }

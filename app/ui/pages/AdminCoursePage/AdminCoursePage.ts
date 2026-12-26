@@ -27,12 +27,6 @@ export class AdminCoursePage extends BasePage {
     return dialogMessage;
   }
 
-  async cancelDeleteCourse(): Promise<string> {
-    const dialogMessage = this.confirmDialog.dismissNext();
-    await this.locators.deleteButton.click();
-    return dialogMessage;
-  }
-
   async moveChapterUp(title: string) {
     await this.locators.moveUpButton(title).click();
   }
