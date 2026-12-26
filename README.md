@@ -43,7 +43,7 @@ Requirements: Node.js 22 and Git.
 | `npm run lint` / `npm run typecheck` | ESLint with Prettier / TypeScript                                                                                               |
 | `npm run seed -- -g "<seed title>"`  | Opens the app in a prepared state for exploration, see [Seeds](#seeds)                                                          |
 
-CI runs lint, typecheck and the tests on every push and pull request to `main` ([workflow](.github/workflows/playwright.yml)) and attaches the HTML report as an artifact.
+CI runs lint, typecheck and the tests on every push and pull request to `main` ([workflow](.github/workflows/playwright.yml)) and attaches the HTML report as an artifact. After each run on `main` the report is published to GitHub Pages: [latest report](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/).
 
 ## Project structure
 
