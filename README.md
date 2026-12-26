@@ -1,10 +1,13 @@
 # dojo.lms.lite.e2e
 
 [![Playwright Tests](https://github.com/Anna-Ruban-ua/dojo.lms.lite.e2e/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/Anna-Ruban-ua/dojo.lms.lite.e2e/actions/workflows/playwright.yml)
+[![Test report](https://img.shields.io/badge/test%20report-latest-2EAD33)](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/)
+
+**[Open the latest test report →](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/)**
 
 End-to-end tests for [dojo.lms.lite](https://github.com/Anna-Ruban-ua/dojo.lms.lite), a small learning management system, written with Playwright and TypeScript. The capstone project of the QA Dojo course "E2E automation: Playwright + AI".
 
-The tests cover sign-up and sign-in, roles, courses, chapters, course access, quizzes, JavaScript exercises, homework review, course progress, files, API security and a few UX checks (see [Test coverage](#test-coverage)). Tests create their own data and remove it afterwards. The [latest HTML report](https://anna-ruban-ua.github.io/dojo.lms.lite.e2e/) is published from `main`.
+The tests cover sign-up and sign-in, roles, courses, chapters, course access, quizzes, JavaScript exercises, homework review, course progress, files, API security and a few UX checks (see [Test coverage](#test-coverage)). Tests create their own data and remove it afterwards.
 
 ## Getting started
 
