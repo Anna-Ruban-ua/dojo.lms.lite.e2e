@@ -90,6 +90,8 @@ Specs take page objects only from fixtures and import UI texts from `@texts`. ES
 
 E2E-0407 is a known LMS defect, marked with `test.fail()` and a `known defect` annotation: after «Скинути» the search box and the category keep their old values, so «Знайти» applies the old filter again.
 
+E2E-1302 checks that a failed request shows an error and keeps the user on `/sign-in`, but not the error text: the LMS shows the browser's own message ("Failed to fetch" in Chromium), which differs between browsers.
+
 ## Where the course requirements are met
 
 | Requirement                            | Where                                                                                                                                                                                                                                                                              |
@@ -113,7 +115,7 @@ E2E-0407 is a known LMS defect, marked with `test.fail()` and a `known defect` a
 ## Design decisions
 
 - **Sessions come from a fixture, not from a global setup.** [`cachedStorageState`](app/utils/auth/storageState.ts) keeps one saved session per user and checks it with `GET /dashboard` before use. A session that was revoked (for example by signing out) or that belongs to a previous run's database is replaced by a fresh sign-in. The role is chosen per `describe` with `test.use({ userToLogin })`.
-- **HTTP 429 and parallel runs.** The LMS hashes at most two passwords at the same time for the whole server, so a pool of users would not help. Locally the suite runs with two workers and in CI with one, and sign-ins are kept to a minimum: the cached session, one shared sign-in for a student's API and browser page (`studentRequest`), and the admin API signed in once per worker.
+- **HTTP 429 and parallel runs.** The LMS hashes at most two passwords at the same time for the whole server, so a pool of users would not help. Locally the suite runs with two workers and in CI with one, and sign-ins are kept to a minimum: the cached session, one shared sign-in for a student's API and browser page (`studentRequest`), and the admin API, which reuses the cached admin session, so workers restarted after failures do not use up the sign-in limit.
 - **Each test owns its data.** Users and courses are created in fixtures and deleted after the test; chapters, enrollments, exercises, attempts, submissions and files go with their course or user.
 - **Controllers expect success.** They serve preconditions and cleanup. Tests that check an error response call the API themselves through `userRequest` or `request`.
 - **UI texts live next to their page.** `*Texts.ts` files hold the messages and labels tests compare with, so a text change in the LMS is fixed in one place.
@@ -151,3 +153,8 @@ The project was built with Claude Code.
 - explored live pages through seeds to find roles and accessible names
 - ran lint, typecheck, the tests, trace reviews and mutation checks before each pull request
 - reviewed every branch with the read-only `code-reviewer` agent before a pull request
+
+**AI mistakes found during review**
+
+- **E2E-0406, catalog reset.** Claude claimed that «Скинути» clears the search box but keeps the category. The test never typed anything into the search box, so that check could not fail. In fact both fields keep their old values. The useless check was removed, and the stale filter became a separate known-defect test, E2E-0407.
+- **E2E-0103..0105, invalid sign-up.** The tests checked only that the browser marked the field as invalid, not that the form was stopped: with validation turned off, the request was sent and the tests still passed. They now also check that no sign-up request is sent.
