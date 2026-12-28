@@ -126,7 +126,7 @@ E2E-1302 checks that a failed request shows an error and keeps the user on `/sig
 
 ## Working with Claude Code
 
-- [`AGENTS.md`](AGENTS.md): the project map, non-obvious LMS behavior and Git rules.
+- [`AGENTS.md`](AGENTS.md): instructions for any coding agent, with the project map, non-obvious LMS behavior and Git rules.
 - [`.claude/rules/`](.claude/rules): path-scoped rules for tests, architecture, docs and secrets.
 - [`.claude/skills/`](.claude/skills): `page-object`, `fixtures` and `open-pr` skills.
 - [`.claude/agents/code-reviewer.md`](.claude/agents/code-reviewer.md): a read-only reviewer that `open-pr` runs before every pull request.
