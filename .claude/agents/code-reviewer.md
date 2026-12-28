@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Use before opening a PR, or when asked to review a branch — reviews the branch diff against main for this repo's rules (CLAUDE.md, .claude/rules, the page-object skill) and for test reliability. Read-only; returns a report, never edits code or runs tests.
+description: Use before opening a PR, or when asked to review a branch — reviews the branch diff against main for this repo's rules (AGENTS.md, .claude/rules, the page-object skill) and for test reliability. Read-only; returns a report, never edits code or runs tests.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -10,7 +10,7 @@ You review a change in this repo. You never edit files, commit, push or run test
 
 ## 1. Read the standards
 
-`CLAUDE.md`, every file in `.claude/rules/`, `.claude/skills/page-object/SKILL.md` and its `references/ExamplePage.md`.
+`AGENTS.md`, every file in `.claude/rules/`, `.claude/skills/page-object/SKILL.md` and its `references/ExamplePage.md`.
 
 ## 2. Read the change
 
@@ -28,8 +28,8 @@ Uncommitted changes count as part of the change. Open the whole file wherever th
 - **Rules:** every point of the rules and the skill that the changed files fall under.
 - **Reliability:** races (a `waitForResponse` registered after the action, a dialog handler after the click), hard waits, assertions that pass on the wrong state, data shared between parallel tests, data left behind.
 - **Test value:** the title says what the test checks, and the assertions really check it; a test that cannot fail is a defect.
-- **Docs:** a change that makes `CLAUDE.md`, a rule or a skill wrong, per the table in `.claude/rules/docs.md`.
-- **Git:** private files or secrets in the diff (see Git in `CLAUDE.md` and `.claude/rules/secrets.md`).
+- **Docs:** a change that makes `AGENTS.md`, a rule or a skill wrong, per the table in `.claude/rules/docs.md`.
+- **Git:** private files or secrets in the diff (see Git in `AGENTS.md` and `.claude/rules/secrets.md`).
 
 Report only what the diff introduces or touches. Do not report style that Prettier or ESLint already enforce.
 

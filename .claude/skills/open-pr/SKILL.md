@@ -7,15 +7,15 @@ description: Opens a pull request for the current branch of this repo (dojo.lms.
 
 Turns a finished feature branch into a pull request into `main`.
 The user reviews **Files changed** and merges the PR — this skill never merges.
-Follow the Git rules in `CLAUDE.md` (branch names, commit style, no AI attribution, private files).
+Follow the Git rules in `AGENTS.md` (branch names, commit style, no AI attribution, private files).
 
 ## 1. Preconditions — stop and report if any fails
 
 - Current branch is **not** `main`.
-- Branch name follows the Git rules in `CLAUDE.md`. If not — tell the user, do not rename it yourself.
+- Branch name follows the Git rules in `AGENTS.md`. If not — tell the user, do not rename it yourself.
 - `git status` is clean. If there are uncommitted changes — list them and ask; do not commit on your own.
 - The branch has commits that `main` does not have: `git log main..HEAD --oneline` is not empty.
-- No private files from the Git rules in `CLAUDE.md` are tracked: check `git ls-files`.
+- No private files from the Git rules in `AGENTS.md` are tracked: check `git ls-files`.
 
 ## 2. Checks — all must pass
 
@@ -94,6 +94,6 @@ Give the user the PR URL and remind them of the next steps, in the language of t
 ## Never
 
 - Merge, close or approve the PR.
-- Break the Git rules in `CLAUDE.md`.
+- Break the Git rules in `AGENTS.md`.
 - Amend or rebase without being asked.
 - Skip the checks or the review in step 2.
